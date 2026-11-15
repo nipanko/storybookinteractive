@@ -1,0 +1,20 @@
+# Storybook Interactive
+
+> Storybook Interactive Private Limited is an independent educational game studio from Hailakandi, Assam, India, founded in 2026 by Nipanko Nath Mazumder. It makes games where the learning is the gameplay. It is a DPIIT-recognised startup incubated at STPI OctaNE, Aizawl.
+
+## Products
+
+- ELEMENTZ: an upcoming first-person chemistry adventure game for students in Classes 8 to 10. Players run real chemical reactions to solve puzzles. In active development, no release date yet. Planned for PC (Steam), Android, iOS and web.
+- StoryPalace: a free desktop app for remembering lists, speeches and study notes with the memory palace method (method of loci). Works offline with no account. Runs on Windows 10 and 11, macOS 10.13 or later, and Linux x86_64. Download: https://github.com/nipanko/StoryPalace/releases/latest
+
+## Pages
+
+- [Home](https://storybookinteractive.com/): games, a playable "mix a molecule" mini-game, StoryPalace, mission, FAQ, contact
+- [Privacy Policy](https://storybookinteractive.com/privacy.html): no cookies, no analytics, no ads; rights under India's DPDP Act, 2023
+- [Terms of Use](https://storybookinteractive.com/terms.html)
+
+## Contact
+
+- Email: nipanko@storybookinteractive.com
+- Instagram: https://www.instagram.com/storybook.interactive/
+- Registered office: Ward No-13, College Road, Hailakandi, Assam 788151, India. CIN U62011AS2026PTC031176

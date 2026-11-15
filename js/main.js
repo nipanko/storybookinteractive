@@ -155,6 +155,18 @@
       });
     }
 
+    // StoryPalace product card reveal
+    const productCard = document.getElementById('storypalaceCard');
+    if (productCard) {
+      gsap.from(productCard, {
+        scrollTrigger: { trigger: productCard, start: 'top 85%', toggleActions: 'play none none none' },
+        opacity: 0,
+        y: 50,
+        duration: 1.0,
+        ease: 'power3.out',
+      });
+    }
+
     // Mission value cards stagger
     gsap.utils.toArray('.mission-value-card').forEach((card, i) => {
       gsap.from(card, {
