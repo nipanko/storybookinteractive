@@ -1,0 +1,215 @@
+/* Storybook Interactive: the few rules the kit does not have. Pictures and players only; the kit
+   (system.css, layout.css, motion.css) draws everything else. */
+
+/* the logo: the client's elephant mark beside the name */
+.site-mark { height: 34px; width: auto; flex: none; margin-right: 10px; }
+
+/* picture frames: 16:9 for the game's rooms, 16:10 for the app's screens */
+.site-wide { --ratio: 56.25%; }
+.site-screen { --ratio: 62.5%; }
+
+/* the signature: each discovery's year in the display face */
+.rows__value.site-year { font-family: var(--font-display); font-size: clamp(28px, 2.6vw, 40px); line-height: 1; letter-spacing: var(--display-tracking); color: var(--ink); }
+
+/* the studio's facts: label over value, two columns */
+.site-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-6); margin-inline: 0; margin-bottom: 0; }
+.site-facts dt { color: var(--muted); font-size: var(--t-small); }
+.site-facts dd { margin: 2px 0 0; font-size: var(--t-body); }
+
+/* the hero film: the loop fades in over its still once it plays (site.js), the film plays in the frame */
+.hero__media > .site-loop { opacity: 0; pointer-events: none; }
+.hero--film .loop-pause { top: 12px; bottom: auto; }
+.hero__media > .site-film { z-index: 4; object-fit: contain; background: #000; }
+.site-film-close {
+  position: absolute; top: 12px; right: 12px; z-index: 5; min-height: 44px; padding: 0 var(--s-4);
+  border: 0; border-radius: var(--r-md); background: var(--p-inv-bg); color: var(--p-inv-ink);
+  font: 500 var(--t-small) / 1 var(--font-text); cursor: pointer;
+}
+.site-film-close:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 2px; }
+
+/* the close word in Instrument Serif: its tall capitals need a little more line than the kit's .86 */
+.close--word .close__word { line-height: 1.02; }
+
+/* the name in the logo drops its second word on the narrowest phones */
+@media (max-width: 400px) { .site-name-long { display: none; } }
+
+/* card groups: one panel height a group (the kit's --p-h) */
+#schools .panel { --p-h: 240px; }
+.site-faq-pic { --p-h: 600px; }
+@media (max-width: 1023px) { .site-faq-pic { --p-h: 320px; } }
+@media (max-width: 639px) { #schools .panel { --p-h: 132px; } .site-faq-pic { --p-h: 220px; } }
+
+/* the tools the studio builds with: real icons, one row each */
+.site-tools { list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; display: grid; gap: var(--s-4); }
+.site-tools li { display: flex; align-items: center; gap: var(--s-5); padding: var(--s-4) var(--s-6); border-radius: var(--r-lg); background: var(--surface); }
+.site-tools .ic { flex: none; width: 40px; height: 40px; object-fit: contain; }
+.site-tools span { display: grid; gap: 2px; color: var(--muted); font-size: var(--t-small); }
+.site-tools b { color: var(--ink); font-weight: 500; font-size: var(--t-lead); }
+.site-tall { --ratio: 66.6667%; }
+.site-clay { --p-h: 420px; }
+.site-after { margin-top: var(--s-7); align-items: center; gap: var(--s-5); }
+@media (max-width: 639px) { .site-clay { --p-h: 220px; } }
+
+/* the Bowood experiment: drawn in the page's ink; the brand gold is the sunlight */
+.bw-stage { position: relative; aspect-ratio: 8 / 5; border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+.bw-svg { display: block; width: 100%; height: 100%; }
+.bw-line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bw-thick { stroke-width: 3; }
+.bw-sky { fill: #f6e7b4; }
+.bw-sun { fill: #d4af37; }
+.bw-light { fill: #d4af37; opacity: .2; }
+.bw-cone { fill: #d4af37; opacity: .42; transition: opacity .2s; }
+.bw.is-focused .bw-cone { opacity: .64; }
+#bw-spot { opacity: .5; transition: opacity .2s; }
+.bw.is-focused #bw-spot { opacity: 1; }
+.bw-glass { fill: rgb(120 170 190 / .16); stroke: var(--ink); stroke-width: 2; }
+.bw-table { fill: color-mix(in oklab, var(--ink) 8%, transparent); }
+.bw-plate { fill: color-mix(in oklab, var(--ink) 14%, transparent); stroke: var(--ink); stroke-width: 1.5; }
+.bw-dish { fill: #fbfaf6; stroke: var(--ink); stroke-width: 1.5; }
+.bw-calx { fill: #c4472c; stroke: var(--ink); stroke-width: 1.5; }
+.bw-bead { fill: #c3c7cf; stroke: var(--ink); stroke-width: 1; }
+.bw.is-live .bw-bead { opacity: 0; transition: opacity .3s; }
+.bw.is-live .bw-bead.is-on { opacity: 1; }
+.bw-gas { fill: #d4af37; opacity: 0; }
+.bw-bubble { fill: rgb(255 255 255 / .85); stroke: color-mix(in oklab, var(--ink) 40%, transparent); stroke-width: 1; }
+.bw-wood { fill: #b07a4a; stroke: var(--ink); stroke-width: 1.5; }
+.bw-ember { fill: #e8742c; }
+.bw-flame { fill: #f2a93b; stroke: #e8742c; stroke-width: 1.5; }
+.bw-flame-core { fill: #ffe7a0; }
+.bw-jar * { vector-effect: non-scaling-stroke; }
+.bw-controls { display: none; }
+.bw.is-live .bw-controls { display: block; }
+.bw-range { display: grid; gap: var(--s-2); font-size: var(--t-small); color: var(--muted); }
+.bw-range input { width: 100%; min-height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .bw-cone, #bw-spot, .bw.is-live .bw-bead { transition: none; } }
+.bw-step .rows__name { display: inline-flex; align-items: center; gap: var(--s-3); }
+.bw-step .rows__name::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--line-strong, var(--ink)); }
+.bw-step.is-active .rows__name::before { background: var(--accent); border-color: var(--accent); }
+.bw-step.is-done .rows__name::before { background: var(--ink); border-color: var(--ink); }
+
+/* ELEMENTZ page: one panel height a card group (base first, then the narrower screens) */
+.site-rooms > .card .panel { --p-h: 420px; }
+.site-room-list { display: grid; gap: var(--s-5); align-content: start; }
+.site-room { display: grid; grid-template-columns: minmax(0, 1fr) 216px; gap: var(--s-5); align-items: start; }
+.site-room h3 { margin: 0 0 var(--s-2); }
+.site-room .panel { --p-h: 136px; }
+.site-hub .panel { --p-h: 340px; }
+.site-desk { --p-h: 480px; }
+.bw-status { min-height: 3.4em; margin: 0; }
+button.link { border: 0; padding: 0; min-height: 44px; background-color: transparent; font: inherit; color: inherit; cursor: pointer; }
+@media (max-width: 1023px) { .site-rooms > .card .panel { --p-h: 300px; } .site-hub .panel, .site-desk { --p-h: 320px; } }
+@media (max-width: 639px) {
+  .site-rooms > .card .panel, .site-hub .panel, .site-desk { --p-h: 220px; }
+  .site-room { grid-template-columns: minmax(0, 1fr) 120px; }
+  .site-room .panel { --p-h: 96px; }
+}
+
+/* StoryPalace page: the real app window rising out of the hero's frame */
+.site-appframe { --ground-bg: var(--p-surface); }
+/* the window ends at the frame's foot (its fade), so the whole picture box is on screen */
+.hero--centred .hero__window > .site-appwin { bottom: 0; border-radius: var(--r-lg); overflow: hidden; box-shadow: 0 24px 64px rgb(0 0 0 / .4); }
+.site-appwin img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.site-downloads { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+.site-downloads li { display: flex; align-items: flex-start; gap: var(--s-5); padding: var(--s-5) var(--s-6); border-radius: var(--r-lg); background: var(--surface); }
+.site-downloads .ic { flex: none; width: 40px; height: 40px; object-fit: contain; }
+.site-downloads li > div { display: grid; gap: var(--s-2); justify-items: start; }
+.site-downloads b { font-weight: 500; font-size: var(--t-lead); }
+.site-downloads .link { min-height: 32px; display: inline-flex; align-items: center; }
+
+/* the palace walk: a floor plan in the page's ink; the walked path in the accent */
+.pw-stage { position: relative; aspect-ratio: 640 / 456; border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+.pw-svg { display: block; width: 100%; height: 100%; }
+.pw-rooms rect { fill: color-mix(in oklab, var(--ink) 5%, transparent); stroke: color-mix(in oklab, var(--ink) 28%, transparent); stroke-width: 2; }
+.pw-furniture > * { fill: color-mix(in oklab, var(--ink) 10%, transparent); }
+.pw-labels text { fill: var(--muted); font: 500 18px var(--font-text); }
+.pw-route-base { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 4 8; stroke-linecap: round; opacity: .55; }
+.pw-route { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.pw-start { fill: var(--accent); }
+/* the walker is a ring, so the picture at the stop it reaches shows inside it */
+.pw-marker circle { fill: none; stroke: var(--accent); stroke-width: 3.5; }
+.pw-stop__ring { fill: var(--bg); stroke: color-mix(in oklab, var(--ink) 45%, transparent); stroke-width: 2; }
+.pw-stop__icon, .pw-stop__q { opacity: 0; transition: opacity .2s; }
+.pw.is-live .pw-stop { opacity: .45; }
+.pw.is-live .pw-stop:is(.is-seen, .is-quiz) { opacity: 1; }
+.pw-stop.is-seen .pw-stop__icon { opacity: 1; }
+.pw-stop.is-quiz:not(.is-seen) .pw-stop__q { opacity: 1; }
+.pw-stop__q { fill: var(--muted); font: 600 16px var(--font-text); text-anchor: middle; }
+.pw-stop__badge { fill: var(--ink); }
+.pw-stop__n { fill: var(--bg); font: 600 10px var(--font-text); text-anchor: middle; }
+.pw-stop.is-got .pw-stop__ring { stroke: #7cc79a; stroke-width: 3; }
+.pw-stop.is-missed .pw-stop__ring { stroke: #e58b7c; stroke-width: 3; }
+.pw-i { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pw-card { min-height: 10em; }
+.pw-title { font-family: var(--font-display); font-size: var(--t-h3); line-height: 1.15; margin: var(--s-2) 0 var(--s-3); }
+.pw-score { min-height: 1.6em; margin: var(--s-4) 0 0; }
+@media (max-width: 639px) { .pw-labels, .pw-stop__badge, .pw-stop__n { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pw-stop__icon, .pw-stop__q { transition: none; } }
+
+/* the pinned section rests (reduced motion) at two screens, as it runs: --h: 2 */
+@media (min-width: 1024px) {
+  main > #how[data-moment]:not(.is-live) { min-height: calc(2 * 100vh); min-height: calc(2 * 100svh); }
+}
+.site-pc-more { margin: var(--s-6) 0 0; }
+/* app screens are 16:10: the pinned frame keeps their whole width */
+#how.is-live .mo-pc__visuals { aspect-ratio: 16 / 10; }
+/* a FAQ whose heading runs above both columns: a shorter picture, so the section stays one screen */
+@media (min-width: 1024px) { .site-faq-pic--head { --p-h: 520px; } }
+/* phones: the schools section stays under one and a half screens, so the next heading never shows in its second screen */
+@media (max-width: 639px) { #schools .site-after { margin-top: var(--s-6); } }
+/* tablets: the hub cards carry taller pictures on a tall screen */
+@media (min-width: 640px) and (max-width: 1023px) { .site-hub .panel { --p-h: 420px; } }
+/* tablets: the steps rest in rows; tighter rows keep the section under one and a half screens,
+   so the next section's heading stays out of its second screen */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #how:not(.is-live) .mo-pc__step { padding-top: var(--s-5); }
+  #how .site-pc-more { margin-top: var(--s-4); }
+}
+
+/* ---------------------------------------------------------------- tablets (640-1023), home page
+   Each section fills its screen exactly (the judges hold a tablet upright at 768x1024 and 820x1180):
+   the section's picture takes the screen less its fixed text, N = 192 padding + the text + 16 slack
+   (measured with tools/sections.mjs). Schools runs two screens there. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero--film .hero__over > :first-child { max-width: min(560px, 72vw); justify-self: start; }
+  #games .panel { --p-h: calc(100svh - 468px); }
+  #elementz .site-tall { --ratio: 0px; height: calc(100svh - 748px); }
+  #storypalace .site-screen { --ratio: 0px; height: calc(100svh - 715px); }
+  #schools { --h: 2; }
+  #schools .panel { --p-h: calc((200svh - 809px) / 3); }
+  .site-tools { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; }
+  .site-tools li { flex-direction: column; align-items: flex-start; gap: var(--s-3); padding: var(--s-5); }
+  .home-faq-pic { --p-h: calc(100svh - 781px); }
+  #studio .site-clay { --p-h: calc(100svh - 767px); }
+}
+
+/* legal pages: one long readable column; the section grows with its text (data-screen="free") */
+main > section.site-legal { height: auto; min-height: 0; }
+.site-legal__col { max-width: 72ch; }
+.site-legal h1 { margin: var(--s-3) 0 var(--s-7); }
+.site-legal h2 { font-size: var(--t-h3); margin: var(--s-8) 0 var(--s-4); }
+.site-legal p, .site-legal li, .site-legal address { color: var(--muted); line-height: 1.6; }
+.site-legal p + p { margin-top: var(--s-4); }
+.site-legal ul { margin: var(--s-4) 0; padding-left: 1.25em; display: grid; gap: var(--s-2); }
+.site-legal address { font-style: normal; margin: var(--s-4) 0; padding: var(--s-5) var(--s-6); border-radius: var(--r-lg); background: var(--surface); color: var(--ink); }
+.site-legal__table { overflow-x: auto; margin: var(--s-4) 0; border: 1px solid var(--line); border-radius: var(--r-lg); }
+.site-legal table { width: 100%; border-collapse: collapse; font-size: var(--t-small); }
+.site-legal th, .site-legal td { text-align: left; vertical-align: top; padding: var(--s-4); border-bottom: 1px solid var(--line); }
+.site-legal th { color: var(--ink); font-weight: 500; }
+.site-legal td { color: var(--muted); }
+.site-legal tr:last-child td { border-bottom: 0; }
+.site-404__links { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; gap: var(--s-3); }
+
+/* tablets (640-1023), ELEMENTZ page: same idea as the home block above. Rooms runs two screens, its pictures
+   share what its text leaves (370px of text + 224px padding/slack); the experiment's steps and controls sit
+   side by side so the bench fits one screen. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .site-tools { column-gap: var(--gutter); }
+  #rooms { --h: 2; }
+  #rooms .site-rooms > .card .panel { --p-h: calc((200svh - 594px) * 0.4); }
+  #rooms .site-room { grid-template-columns: minmax(0, 1fr) 320px; }
+  #rooms .site-room .panel { --p-h: calc((200svh - 594px) * 0.2); }
+  #level .site-tall { --ratio: 0px; height: calc(100svh - 683px); }
+  #experiment .bw > .span-6:first-child { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); align-items: start; }
+  .site-faq-pic--head { --p-h: calc(100svh - 756px); }
+  #experiment .bw-stage { width: 100%; max-width: calc((100svh - 646px) * 1.6); margin-inline: auto; }
+}

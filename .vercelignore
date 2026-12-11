@@ -1,0 +1,13 @@
+# Source, tools, old versions and check output: never served
+_old/
+_paper/
+_cinematic/
+_src/
+tools/
+tests/
+shots/
+.taste-skill/
+**/.taste-skill/
+.impeccable/
+names.json
+*.md

@@ -1,21 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://storybookinteractive.com/</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://www.storybookinteractive.com/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://www.storybookinteractive.com/share.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://storybookinteractive.com/privacy.html</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <loc>https://www.storybookinteractive.com/elementz/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://www.storybookinteractive.com/elementz/share.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.storybookinteractive.com/assets/img/edinburgh-experiment-1280.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.storybookinteractive.com/assets/img/bowood-experiment-1280.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://storybookinteractive.com/terms.html</loc>
+    <loc>https://www.storybookinteractive.com/storypalace/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://www.storybookinteractive.com/storypalace/share.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.storybookinteractive.com/assets/img/sp-walk-1440.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.storybookinteractive.com/privacy/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://www.storybookinteractive.com/terms/</loc>
     <lastmod>2026-11-15</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
   </url>
 </urlset>

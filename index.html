@@ -1,793 +1,514 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
-
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Storybook Interactive — Educational Game Studio from India | ELEMENTZ and StoryPalace</title>
-  <meta name="description" content="Storybook Interactive is an educational game studio from Assam, India. We make ELEMENTZ, a chemistry adventure game for Classes 8 to 10, and StoryPalace, a free memory palace app for Windows, macOS and Linux.">
-  <meta name="author" content="Storybook Interactive Private Limited">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <link rel="canonical" href="https://storybookinteractive.com/">
-
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://storybookinteractive.com/">
-  <meta property="og:title" content="Storybook Interactive — Making Learning Fun Through Play">
-  <meta property="og:description" content="Educational games from India. ELEMENTZ turns chemistry into an adventure. StoryPalace helps you remember anything. Try the mini-game on our home page.">
-  <meta property="og:site_name" content="Storybook Interactive">
-  <meta property="og:locale" content="en_IN">
-  <meta property="og:image" content="https://storybookinteractive.com/assets/images/og-cover.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ELEMENTZ concept art: an elemental alchemy chamber">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Storybook Interactive — Making Learning Fun Through Play">
-  <meta name="twitter:description" content="Educational games from India. ELEMENTZ turns chemistry into an adventure. StoryPalace helps you remember anything.">
-  <meta name="twitter:image" content="https://storybookinteractive.com/assets/images/og-cover.jpg">
-  <meta name="theme-color" content="#07062a">
-  <link rel="icon" type="image/svg+xml" href="StorybookInteractiveLOGO.svg">
-
-  <script>
-    // apply the saved day/night choice before the page paints
-    try { var t = localStorage.getItem('sb-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://storybookinteractive.com/#org",
-        "name": "Storybook Interactive Private Limited",
-        "alternateName": "Storybook Interactive",
-        "url": "https://storybookinteractive.com/",
-        "logo": "https://storybookinteractive.com/StorybookInteractiveLOGO.svg",
-        "email": "nipanko@storybookinteractive.com",
-        "description": "An independent educational game studio from Assam, India. Makers of ELEMENTZ and StoryPalace.",
-        "foundingDate": "2026-08-25",
-        "founder": { "@type": "Person", "name": "Nipanko Nath Mazumder", "jobTitle": "Founder and Game Director" },
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Ward No-13, College Road",
-          "addressLocality": "Hailakandi",
-          "addressRegion": "Assam",
-          "postalCode": "788151",
-          "addressCountry": "IN"
-        },
-        "sameAs": ["https://www.instagram.com/storybook.interactive/", "https://github.com/nipanko/StoryPalace"]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://storybookinteractive.com/#site",
-        "url": "https://storybookinteractive.com/",
-        "name": "Storybook Interactive",
-        "inLanguage": "en-IN",
-        "publisher": { "@id": "https://storybookinteractive.com/#org" }
-      },
-      {
-        "@type": "VideoGame",
-        "name": "ELEMENTZ",
-        "description": "A first-person chemistry adventure where players run real reactions to solve puzzles. Made for students in Classes 8 to 10. In development.",
-        "genre": ["Educational", "Adventure", "Puzzle"],
-        "gamePlatform": ["PC", "Android", "iOS", "Web"],
-        "image": "https://storybookinteractive.com/assets/images/elementz-hero.jpg",
-        "author": { "@id": "https://storybookinteractive.com/#org" }
-      },
-      {
-        "@type": "SoftwareApplication",
-        "name": "StoryPalace",
-        "applicationCategory": "EducationalApplication",
-        "operatingSystem": "Windows 10, Windows 11, macOS 10.13 or later, Linux x86_64",
-        "softwareVersion": "1.2.0",
-        "description": "Remember anything by building memory palaces. Works offline, with no account.",
-        "downloadUrl": "https://github.com/nipanko/StoryPalace/releases/latest",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-        "publisher": { "@id": "https://storybookinteractive.com/#org" }
-      },
-      {
-        "@type": "VideoObject",
-        "name": "StoryPalace in 55 seconds",
-        "description": "How to remember the eight planets in order using one house, with the StoryPalace memory palace app.",
-        "thumbnailUrl": "https://storybookinteractive.com/assets/images/storypalace-poster.jpg",
-        "contentUrl": "https://storybookinteractive.com/assets/storypalace-reel.mp4",
-        "uploadDate": "2026-11-13",
-        "duration": "PT55S"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "What is Storybook Interactive?", "acceptedAnswer": { "@type": "Answer", "text": "Storybook Interactive Private Limited is an independent educational game studio from Hailakandi, Assam, India, founded in 2026 by Nipanko Nath Mazumder. We make games where the learning is the gameplay. We are a DPIIT-recognised startup, incubated at STPI OctaNE, Aizawl." } },
-          { "@type": "Question", "name": "What is ELEMENTZ?", "acceptedAnswer": { "@type": "Answer", "text": "ELEMENTZ is our upcoming first-person chemistry adventure game for students in Classes 8 to 10. You explore a world and run real chemical reactions to solve its puzzles, so the periodic table is learned by playing, not by rote." } },
-          { "@type": "Question", "name": "When does ELEMENTZ come out?", "acceptedAnswer": { "@type": "Answer", "text": "ELEMENTZ is in active development and has no release date yet. It is planned for PC (Steam), Android, iOS and the web. Email us to join a playtest." } },
-          { "@type": "Question", "name": "What is StoryPalace?", "acceptedAnswer": { "@type": "Answer", "text": "StoryPalace is a free desktop app for remembering lists, speeches and study notes with the memory palace method (the method of loci). You place a picture at each spot along a path through a room, walk the path, then test your recall." } },
-          { "@type": "Question", "name": "Is StoryPalace free, and what does it run on?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, StoryPalace is free. It runs on Windows 10 and 11, macOS 10.13 or later, and Linux (x86_64). Download it from our GitHub releases page." } },
-          { "@type": "Question", "name": "Does StoryPalace or this website collect my data?", "acceptedAnswer": { "@type": "Answer", "text": "No. StoryPalace works offline with no account, and your palaces stay on your computer. This website has no cookies, no analytics and no ads." } },
-          { "@type": "Question", "name": "Can schools and teachers work with you?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. We are looking for teachers and schools to try ELEMENTZ with students in Classes 8 to 10. Email nipanko@storybookinteractive.com to plan a pilot." } }
-        ]
-      }
-    ]
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Storybook Interactive: learning games and classroom tools</title>
+<meta name="description" content="Storybook Interactive is a learning studio. We make ELEMENTZ, a chemistry game for Classes 8 to 10, StoryPalace, a free memory app, and games for whole classes.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://www.storybookinteractive.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Storybook Interactive">
+<meta property="og:url" content="https://www.storybookinteractive.com/">
+<meta property="og:title" content="Storybook Interactive: every learner, the hero of their story">
+<meta property="og:description" content="ELEMENTZ puts students in the labs where elements were found. StoryPalace is a free memory palace app.">
+<meta property="og:image" content="https://www.storybookinteractive.com/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A 3D study room from ELEMENTZ with a periodic table on the wall">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Storybook Interactive: every learner, the hero of their story">
+<meta name="twitter:description" content="ELEMENTZ puts students in the labs where elements were found. StoryPalace is a free memory palace app.">
+<meta name="twitter:image" content="https://www.storybookinteractive.com/share.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#08081c">
+<meta name="site-kind" content="gaming">
+<meta name="page-type" content="software">
+<link rel="preload" href="/assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/img/rooms-poster-1280.webp" imagesrcset="/assets/img/rooms-poster-640.webp 640w, /assets/img/rooms-poster-1280.webp 1280w, /assets/img/rooms-poster-1920.webp 1920w" imagesizes="100vw">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/v2/sb.css">
+<script src="/assets/v2/arrive.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.storybookinteractive.com/#org",
+      "name": "Storybook Interactive",
+      "legalName": "Storybook Interactive Private Limited",
+      "url": "https://www.storybookinteractive.com/",
+      "logo": "https://www.storybookinteractive.com/logo-512.png",
+      "email": "nipanko@storybookinteractive.com",
+      "foundingDate": "2026-08-25",
+      "founder": { "@type": "Person", "name": "Nipanko Nath Mazumder", "jobTitle": "Founder" },
+      "address": { "@type": "PostalAddress", "streetAddress": "College Road, Ward No. 13", "addressLocality": "Hailakandi", "addressRegion": "Assam", "postalCode": "788151", "addressCountry": "IN" },
+      "identifier": { "@type": "PropertyValue", "propertyID": "CIN", "value": "U62011AS2026PTC031176" },
+      "description": "Indian learning studio that makes interactive games, apps and classroom tools for school students.",
+      "slogan": "To Make Every Learner the Hero of Their Story.",
+      "knowsAbout": ["interactive learning", "game-based learning", "educational games", "classroom games", "chemistry education", "memory palace", "Godot"],
+      "sameAs": ["https://www.instagram.com/storybook.interactive/", "https://github.com/nipanko/StoryPalace"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.storybookinteractive.com/#site",
+      "url": "https://www.storybookinteractive.com/",
+      "name": "Storybook Interactive",
+      "inLanguage": "en-IN",
+      "publisher": { "@id": "https://www.storybookinteractive.com/#org" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.storybookinteractive.com/#page",
+      "url": "https://www.storybookinteractive.com/",
+      "name": "Storybook Interactive: learning games and classroom tools",
+      "isPartOf": { "@id": "https://www.storybookinteractive.com/#site" },
+      "about": { "@id": "https://www.storybookinteractive.com/#org" },
+      "primaryImageOfPage": "https://www.storybookinteractive.com/share.jpg",
+      "dateModified": "2026-12-11"
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Storybook Interactive brand film",
+      "description": "A 47-second film about why we make games that teach: students memorise for Friday's test and forget, so we build lessons you play. ELEMENTZ and StoryPalace.",
+      "thumbnailUrl": "https://www.storybookinteractive.com/assets/img/film-poster-1280.jpg",
+      "contentUrl": "https://www.storybookinteractive.com/assets/video/storybook-film.mp4",
+      "uploadDate": "2026-11-24",
+      "duration": "PT47S",
+      "publisher": { "@id": "https://www.storybookinteractive.com/#org" }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.storybookinteractive.com/#products",
+      "name": "Products by Storybook Interactive",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "ELEMENTZ", "url": "https://www.storybookinteractive.com/elementz/" },
+        { "@type": "ListItem", "position": 2, "name": "StoryPalace", "url": "https://www.storybookinteractive.com/storypalace/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.storybookinteractive.com/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is Storybook Interactive?", "acceptedAnswer": { "@type": "Answer", "text": "Storybook Interactive Private Limited is a learning studio in India, founded on 25 August 2026. It makes ELEMENTZ, a chemistry game for Classes 8 to 10, and StoryPalace, a free memory palace app, and is building Storybook Classroom, science games a whole class plays on one projector." } },
+        { "@type": "Question", "name": "What is Storybook Lab?", "acceptedAnswer": { "@type": "Answer", "text": "Storybook Lab is our research and development work on interactive learning. Each project starts as a question, such as whether a whole class can play one game on one projector, and becomes a product once it works with students." } },
+        { "@type": "Question", "name": "When does the ELEMENTZ game come out?", "acceptedAnswer": { "@type": "Answer", "text": "No release date yet. Windows PCs get it first, then Android." } },
+        { "@type": "Question", "name": "Which school classes is ELEMENTZ for?", "acceptedAnswer": { "@type": "Answer", "text": "Classes 8 to 10. The chemistry follows the CBSE and SEBA syllabus." } },
+        { "@type": "Question", "name": "What will the game cost?", "acceptedAnswer": { "@type": "Answer", "text": "The price is not set. The plan: one payment, no ads, no subscription." } },
+        { "@type": "Question", "name": "Does the Storybook Interactive website use cookies?", "acceptedAnswer": { "@type": "Answer", "text": "No. There are no cookies, no analytics and no ads, and nothing loads from other companies' servers." } }
+      ]
+    }
+  ]
+}
+</script>
 </head>
-
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
 
-  <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></symbol>
-    <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.5 4h3.5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6.500a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm7.500 0h3.500a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H14a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></symbol>
-    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></symbol>
-    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="m16 9.500 5 5m0-5-5 5"/></symbol>
-    <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 5.600 10.800 4.500v7H3zm8.800-1.250L21 3v8.500h-9.200zM3 12.500h7.800v7L3 18.400zm8.800 0H21V21l-9.200-1.350z"/></symbol>
-    <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16.400 12.600c0-2.300 1.900-3.400 2-3.500-1.100-1.600-2.800-1.800-3.400-1.800-1.400-.1-2.800.9-3.500.9s-1.900-.8-3.100-.8c-1.600 0-3.100.9-3.900 2.400-1.700 2.900-.4 7.200 1.200 9.500.8 1.200 1.700 2.400 3 2.400 1.200 0 1.600-.8 3.100-.8 1.400 0 1.800.8 3.100.8s2.100-1.200 2.900-2.300c.9-1.300 1.300-2.600 1.300-2.700 0 0-2.500-1-2.500-3.900zM14 5.800c.7-.8 1.100-1.900 1-3-1 0-2.100.6-2.800 1.400-.6.7-1.200 1.800-1 2.900 1.100.1 2.100-.5 2.800-1.300z"/></symbol>
-    <symbol id="i-linux" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 2c-2.200 0-3.600 1.800-3.600 4.200 0 1.600.3 2.600-.6 4.200C6.500 12.700 5 14.900 5 17.500c0 .9.3 1.700.8 2.300L4.500 21.500h5l.8-1c.5.2 1.100.3 1.700.3s1.200-.1 1.700-.3l.8 1h5l-1.300-1.700c.5-.6.8-1.400.8-2.300 0-2.600-1.500-4.800-2.800-7.100-.9-1.600-.6-2.600-.6-4.200C15.600 3.800 14.200 2 12 2zm-1.700 4.200a.8.8 0 1 1 0 1.600.8.8 0 0 1 0-1.600zm3.400 0a.8.8 0 1 1 0 1.600.8.8 0 0 1 0-1.600zM12 11.500c1.700 0 3 2.200 3 4.700s-1.300 3.600-3 3.600-3-1.100-3-3.600 1.300-4.700 3-4.700z"/></symbol>
-    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.900"/><circle cx="17" cy="7" r="1.100" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m4 7 8 6 8-6"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.200M12 19.300v2.200M2.500 12h2.200M19.300 12h2.200M5.300 5.300l1.500 1.500M17.200 17.200l1.500 1.500M5.300 18.700l1.500-1.500M17.200 6.800l1.500-1.500"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 13.500A8 8 0 1 1 10.500 4a6.300 6.300 0 0 0 9.500 9.500z"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5.500-5.500L19 12l-5.500 5.500"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.500 3h5M10 3v6.200L4.800 18a2 2 0 0 0 1.700 3h11a2 2 0 0 0 1.700-3L14 9.200V3"/><path d="M7.500 15h9"/></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.500C10.500 5.200 8.300 4.500 5.500 4.500H3.500v13h2c2.800 0 5 .7 6.500 2 1.500-1.300 3.700-2 6.500-2h2v-13h-2c-2.800 0-5 .7-6.500 2zm0 0v13"/></symbol>
-    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8.500 11.500V5.200a1.500 1.500 0 0 1 3 0V10m0-1V4.200a1.500 1.500 0 0 1 3 0V10m0-3.800a1.500 1.500 0 0 1 3 0V14c0 4-2.300 7-6.200 7-2.700 0-4.300-1.200-5.600-3.300L4 14.200a1.500 1.500 0 0 1 2.500-1.600l2 2.400"/></symbol>
-    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.500c.6 4.300 2.700 6.400 7 7-4.300.6-6.400 2.700-7 7-.6-4.300-2.700-6.400-7-7 4.300-.6 6.400-2.700 7-7z"/></symbol>
-  </svg>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="/" aria-label="Storybook Interactive, home"><img src="/assets/logo-mark-light.svg" alt="" width="22" height="34">Storybook</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="/#games">Products</a>
+      <a href="/elementz/">ELEMENTZ</a>
+      <a href="/storypalace/">StoryPalace</a>
+      <a href="/#lab">Lab</a>
+      <a href="/#schools">Schools</a>
+      <a href="/#studio">Studio</a>
+    </nav>
+    <button class="kbd" type="button" data-pal-open aria-label="Jump to a page (Ctrl+K)">Ctrl K</button>
+    <a class="btn btn--hot btn--sm nav__cta" href="mailto:nipanko@storybookinteractive.com?subject=ELEMENTZ%20playtest">Join the playtest</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span></button>
+    <div class="nav__menu" id="menu">
+      <a href="/#games">Products <small>01</small></a>
+      <a href="/elementz/">ELEMENTZ <small>02</small></a>
+      <a href="/storypalace/">StoryPalace <small>03</small></a>
+      <a href="/#lab">Lab <small>04</small></a>
+      <a href="/#schools">Schools <small>05</small></a>
+      <a href="/#studio">Studio <small>06</small></a>
+      <a href="/#faq">FAQ <small>07</small></a>
+      <a class="btn btn--hot" href="mailto:nipanko@storybookinteractive.com?subject=ELEMENTZ%20playtest">Join the playtest</a>
+    </div>
+  </div>
+</header>
 
-  <!-- ==================== FIXED BACKGROUND VIDEO ==================== -->
-  <video class="hero-video" autoplay muted loop playsinline id="heroVideo">
-    <source src="assets/background.mp4" type="video/mp4">
-  </video>
-
-  <!-- Atmospheric Backdrop Overlay -->
-  <div class="hero-video-overlay hero-blur-overlay" aria-hidden="true"></div>
-
-  <!-- ==================== HERO SECTION ==================== -->
-  <section class="hero-cinematic" id="home">
-
-    <!-- NAVBAR -->
-    <header class="cin-header" id="cinHeader">
-      <div class="cin-header-inner">
-        <!-- Brand Logo -->
-        <a href="#home" class="cin-logo animate-blur-fade-up" style="animation-delay:0ms" aria-label="Storybook Interactive Home">
-          <img src="StorybookInteractiveLOGO.svg" alt="Storybook Interactive Elephant Lotus Logo" class="cin-logo-img" width="56" height="56">
-          <div class="cin-logo-text-group">
-            <span class="cin-logo-title">STORYBOOK<span class="cin-logo-accent">INTERACTIVE</span></span>
-            <span class="cin-logo-sub">STUDIOS</span>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero__media">
+      <picture><source media="(max-width: 639px)" srcset="/assets/img/rooms-poster-phone-608.webp" width="608" height="1080"><img src="/assets/img/rooms-poster-1280.webp" srcset="/assets/img/rooms-poster-640.webp 640w, /assets/img/rooms-poster-1280.webp 1280w, /assets/img/rooms-poster-1920.webp 1920w" sizes="100vw" alt="A student's study room from ELEMENTZ, with a periodic table across the wall and a lamp on the desk" width="1920" height="1080" fetchpriority="high"></picture>
+      <video data-src="/assets/video/rooms-loop.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    </div>
+    <div class="hero__shade"></div>
+    <div class="wrap">
+      <div class="hero__grid">
+        <div>
+          <a class="hero__pill" href="#games" data-rise><span class="dot"></span><span><b>Storybook Interactive</b> · a learning studio</span></a>
+          <h1 id="hero-h">Every learner, the <span class="nw"><span class="hl">hero<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 70 4, 150 4, 296 12"/></svg></span></span> of their story.</h1>
+          <p class="hero__lead" data-rise>We make games, apps and classroom tools where students do the thing instead of reading about it. ELEMENTZ is our chemistry game, StoryPalace our free memory app, and more are in the lab.</p>
+          <div class="btn-row" data-rise>
+            <a class="btn btn--hot" data-magnetic href="mailto:nipanko@storybookinteractive.com?subject=ELEMENTZ%20playtest">Join the playtest<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn btn--ghost" data-magnetic href="#games">See what we make</a>
           </div>
-        </a>
-
-        <!-- Desktop Navigation (Hidden on Mobile) -->
-        <nav class="cin-nav-desktop" aria-label="Main navigation">
-          <a href="#games" class="cin-nav-link animate-blur-fade-up" style="animation-delay:100ms">Games</a>
-          <a href="#game" class="cin-nav-link animate-blur-fade-up" style="animation-delay:140ms">ELEMENTZ</a>
-          <a href="#storypalace" class="cin-nav-link animate-blur-fade-up" style="animation-delay:180ms">StoryPalace</a>
-          <a href="#about" class="cin-nav-link animate-blur-fade-up" style="animation-delay:220ms">Mission</a>
-          <a href="#faq" class="cin-nav-link animate-blur-fade-up" style="animation-delay:260ms">FAQ</a>
-          <a href="#contact" class="cin-nav-link animate-blur-fade-up" style="animation-delay:300ms">Contact</a>
-        </nav>
-
-        <!-- Right Controls -->
-        <div class="cin-nav-controls">
-          <a class="cin-circle-btn animate-blur-fade-up" style="animation-delay:330ms" href="https://www.instagram.com/storybook.interactive/" target="_blank" rel="noopener" aria-label="Storybook Interactive on Instagram"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-instagram"/></svg></a>
-          <!-- Theme Toggle Button -->
-          <button class="cin-circle-btn animate-blur-fade-up" style="animation-delay:350ms" id="cinThemeToggle" aria-label="Toggle theme">
-            <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          </button>
-
-          <!-- Mobile Hamburger Toggle (ONLY on Mobile screens) -->
-          <button class="cin-circle-btn cin-hamburger" id="cinMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-            <svg class="cin-icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
-            <svg class="cin-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
+        </div>
+        <div class="hero__book" data-rise>
+          <div class="bk" data-book role="region" aria-roledescription="book" aria-label="What we make, as a storybook">
+            <div class="bk__page bk__page--left"><img src="/assets/img/edinburgh-experiment-960.webp" alt="" width="960" height="600" loading="lazy"></div>
+            <div class="bk__page bk__page--right"><div class="bk__text"><p class="bk__no">No. 04 · Lab</p><p class="bk__h">The next story</p><p>What we are testing now, before it becomes a product.</p><span class="tag tag--hot">R&amp;D</span><a class="link" href="#lab">Open the lab<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+            <div class="bk__leaf" style="z-index: 13"><div class="bk__face bk__face--front"><div class="bk__text"><p class="bk__no">No. 01 · Game</p><p class="bk__h">ELEMENTZ</p><p>Run the experiments where the elements were found. For Classes 8 to 10.</p><span class="tag tag--hot">In development</span><a class="link" href="/elementz/">Explore ELEMENTZ<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><div class="bk__face bk__face--back"><img src="/assets/img/sp-walk-960.webp" alt="" width="960" height="600" loading="lazy"></div></div><div class="bk__leaf" style="z-index: 12"><div class="bk__face bk__face--front"><div class="bk__text"><p class="bk__no">No. 02 · App</p><p class="bk__h">StoryPalace</p><p>Learn a list by walking through a room you know. Free on Windows, macOS and Linux.</p><span class="tag tag--hot">Version 1.2.0</span><a class="link" href="/storypalace/">Get StoryPalace<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><div class="bk__face bk__face--back"><div class="bk__art" style="--c: var(--teal)"><b>One screen.</b><b>Whole class.</b></div></div></div><div class="bk__leaf" style="z-index: 11"><div class="bk__face bk__face--front"><div class="bk__text"><p class="bk__no">No. 03 · Classroom</p><p class="bk__h">Storybook Classroom</p><p>Short science games a teacher runs on the class projector, for the whole class at once.</p><span class="tag tag--hot">In development</span><a class="link" href="#lab">See the lab<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><div class="bk__face bk__face--back"><div class="bk__art bk__art--lab" style="--c: var(--gold)"><b>?</b></div></div></div>
+          </div>
+          <div class="bk__nav" hidden><button class="bk__btn" type="button" data-bk-prev aria-label="Previous page">←</button><span class="bk__count" data-bk-count>1 / 4</span><button class="bk__btn" type="button" data-bk-next aria-label="Next page">→</button></div>
         </div>
       </div>
+      <div class="hero__foot">
+        <button class="play" type="button" data-film><span class="play__disc"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.6v12.8c0 .8.9 1.3 1.6.9l10.3-6.4c.6-.4.6-1.3 0-1.7L6.1 1.7c-.7-.4-1.6.1-1.6.9Z" fill="currentColor"/></svg></span><span>Play our film<small>47 seconds, with sound</small></span></button>
+        <span class="scroll-cue" aria-hidden="true"><i></i>SCROLL</span>
+      </div>
+    </div>
+  </section>
 
-      <!-- Mobile Navigation Drawer -->
-      <nav class="cin-mobile-menu" id="cinMobileMenu" aria-label="Mobile navigation">
-        <a href="#games" class="cin-mobile-link" data-mobile-link>Games</a>
-        <a href="#game" class="cin-mobile-link" data-mobile-link>ELEMENTZ</a>
-        <a href="#storypalace" class="cin-mobile-link" data-mobile-link>StoryPalace</a>
-        <a href="#about" class="cin-mobile-link" data-mobile-link>Mission</a>
-        <a href="#faq" class="cin-mobile-link" data-mobile-link>FAQ</a>
-        <a href="#contact" class="cin-mobile-link" data-mobile-link>Contact</a>
-        <a href="https://www.instagram.com/storybook.interactive/" target="_blank" rel="noopener" class="cin-mobile-link" data-mobile-link>Instagram</a>
-      </nav>
-    </header>
+  <div class="marquee" aria-label="What we make, in short">
+    <div class="marquee__track">
+      <ul class="marquee__group">
+        <li class="marquee__item"><i class="dot" style="--c: var(--pink)"></i><b>ELEMENTZ</b> chemistry game</li>
+        <li class="marquee__item"><i class="dot" style="--c: var(--teal)"></i><b>StoryPalace</b> free memory app</li>
+        <li class="marquee__item"><i class="dot" style="--c: var(--blue)"></i><b>Storybook Classroom</b> in development</li>
+        <li class="marquee__item"><i class="dot" style="--c: var(--gold)"></i><b>Storybook Lab</b> interactive R&amp;D</li>
+        <li class="marquee__item"><i class="dot" style="--c: var(--lime)"></i><b>DPIIT</b>-recognised startup</li>
+        <li class="marquee__item"><i class="dot" style="--c: var(--orange)"></i><b>No ads,</b> one price</li>
+      </ul>
+      <ul class="marquee__group" aria-hidden="true">
+        <li class="marquee__item"><i class="dot" style="--c: var(--pink)"></i><b>ELEMENTZ</b> chemistry game</li>
+        <li class="marquee__item"><i class="dot" style="--c: var(--teal)"></i><b>StoryPalace</b> free memory app</li>
+        <li class="marquee__item"><i class="dot" style="--c: var(--blue)"></i><b>Storybook Classroom</b> in development</li>
+        <li class="marquee__item"><i class="dot" style="--c: var(--gold)"></i><b>Storybook Lab</b> interactive R&amp;D</li>
+        <li class="marquee__item"><i class="dot" style="--c: var(--lime)"></i><b>DPIIT</b>-recognised startup</li>
+        <li class="marquee__item"><i class="dot" style="--c: var(--orange)"></i><b>No ads,</b> one price</li>
+      </ul>
+    </div>
+  </div>
 
-    <!-- HERO CONTENT -->
-    <div class="cin-hero-content">
-      <div class="cin-hero-inner">
-        <div class="cin-hero-left">
-          <!-- Metadata Badges -->
-          <div class="cin-meta animate-blur-fade-up" style="animation-delay:300ms">
-            <span class="hero-badge">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
-              Educational Games
-            </span>
-            <span class="hero-badge hero-badge--pink">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              Indie Game Studio
-            </span>
-            <span class="hero-badge">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              India 🇮🇳
-            </span>
-          </div>
-
-          <!-- Hero Headline (Interactive, Playful & Animated) -->
-          <h1 class="cin-title" id="heroInteractiveTitle" aria-label="Making Learning Fun Through Play.">
-            <span class="hero-title-line">
-              <span class="hero-word" data-word="Making">Making</span>
-              <span class="hero-word" data-word="Learning">Learning</span>
-              <span class="hero-word hero-word--fun" id="wordFun" data-word="Fun" role="button" tabindex="0" title="Click or hover for fun!">
-                <span class="fun-text">Fun</span>
-                <span class="fun-sparkle-cluster" aria-hidden="true">
-                  <span class="fun-sparkle sparkle-1">✨</span>
-                  <span class="fun-sparkle sparkle-2">🎈</span>
-                </span>
-              </span>
-            </span>
-            <span class="hero-title-line">
-              <span class="hero-word" data-word="Through">Through</span>
-              <span class="hero-word hero-word--play" id="wordPlay" data-word="Play." role="button" tabindex="0" title="Click to play!">
-                <span class="cin-title-highlight play-text">Play.</span>
-                <span class="play-tag" aria-hidden="true">
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                  PLAY
-                </span>
-                <span class="play-sparkle sparkle-star" aria-hidden="true">★</span>
-                <span class="play-sparkle sparkle-dot" aria-hidden="true">✦</span>
-              </span>
-            </span>
-          </h1>
-
-          <!-- Hero Description -->
-          <p class="cin-desc animate-blur-fade-up" style="animation-delay:500ms">
-            We are an educational game studio from India. We build games and apps where science, memory and storytelling turn learning into something you want to do.
-          </p>
-
-          <!-- CTAs -->
-          <div class="cin-cta animate-blur-fade-up" style="animation-delay:600ms">
-            <a href="#games" class="btn-primary-glow">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              See our games
-            </a>
-            <a href="#about" class="btn-glass">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              Our Mission
-            </a>
-          </div>
+  <section class="section" id="games" aria-labelledby="games-h">
+    <div class="wrap">
+      <div class="head head--split">
+        <div>
+          <p class="eyebrow">01 · Interactive products</p>
+          <h2 class="h2" id="games-h" data-split>Games, apps and <em>classroom tools.</em></h2>
         </div>
+        <p class="lead" data-rise>One game in the making, one app you can use today, and a tool for whole classes on the way.</p>
+      </div>
+      <div class="bento">
+        <a class="cell cell--big" href="/elementz/" data-spot data-rise style="--c: var(--blue)">
+          <div class="cell__img"><img src="/assets/img/carbon-clearing-1280.webp" srcset="/assets/img/carbon-clearing-960.webp 960w, /assets/img/carbon-clearing-1280.webp 1280w, /assets/img/carbon-clearing-1920.webp 1920w" sizes="(min-width: 1024px) 66vw, 100vw" alt="The entrance of the carbon mine in ELEMENTZ, between grey rocks and pine trees" width="1920" height="1080" loading="lazy"></div>
+          <div class="cell__body">
+            <div class="tags"><span class="tag tag--hot">In development</span><span class="tag">Windows first</span><span class="tag">Classes 8 to 10</span></div>
+            <h3>ELEMENTZ, the chemistry game</h3>
+            <p>A first-person chemistry adventure. Walk into the labs where elements were found and run the experiment yourself.</p>
+            <span class="link">Explore ELEMENTZ<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+        <a class="cell cell--tall" href="/storypalace/" data-spot data-rise style="--c: var(--teal)">
+          <div class="cell__shot"><img src="/assets/img/sp-3d-960.webp" srcset="/assets/img/sp-3d-640.webp 640w, /assets/img/sp-3d-960.webp 960w" sizes="(min-width: 1024px) 30vw, 92vw" alt="StoryPalace in 3D: a giant thermometer for Mercury stands on the doormat of a hallway" width="1440" height="900" loading="lazy"></div>
+          <div class="cell__body">
+            <div class="tags"><span class="tag tag--hot">Free</span><span class="tag">Version 1.2.0</span></div>
+            <h3>StoryPalace, the memory app</h3>
+            <p>Put what you need to learn in a room you know, then walk through it.</p>
+            <span class="link">Get StoryPalace<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+        <a class="cell cell--sm" href="#lab" data-spot data-rise style="--c: var(--blue)"><span class="big-num" style="font-size: clamp(28px, 2.4vw, 38px)">Storybook Classroom</span><p>Science games a teacher runs on one projector, for the whole class. In development.</p></a>
+        <div class="cell cell--sm" data-spot data-rise style="--c: var(--teal)"><div class="os"><img src="/assets/icons/windows.svg" alt="Windows" width="30" height="30" loading="lazy"><img class="ic-ink" src="/assets/icons/apple.svg" alt="macOS" width="30" height="30" loading="lazy"><img src="/assets/icons/linux-tux.svg" alt="Linux" width="30" height="30" loading="lazy"></div><p>StoryPalace runs offline on all three, with no account.</p></div>
+        <div class="cell cell--sm" data-spot data-rise style="--c: var(--gold)"><span class="big-num">₹0</span><p>What StoryPalace costs. Our games will have no ads and no subscription.</p></div>
+      </div>
+    </div>
+  </section>
 
-        <!-- Scroll Indicator -->
-        <div class="cin-hero-right animate-blur-fade-up" style="animation-delay:700ms">
-          <a href="#games" class="btn-glass btn-scroll-indicator" aria-label="Scroll down to our games">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            Scroll
-          </a>
+  <section class="section rooms" id="elementz" aria-labelledby="elementz-h">
+    <div class="wrap">
+      <div class="head head--split">
+        <div>
+          <p class="eyebrow" style="--c: var(--blue)">02 · ELEMENTZ</p>
+          <h2 class="h2" id="elementz-h" data-split>ELEMENTZ, chemistry <em style="--c: var(--blue)">where it happened.</em></h2>
+        </div>
+        <p class="lead" data-rise>You stand in the room and run the experiment yourself. Four rooms, from Edinburgh in 1772 to a mine you can already walk.</p>
+      </div>
+    </div>
+    <div class="rooms__pin">
+      <div class="rooms__track">
+        <article class="room room--n">
+          <div class="room__img"><img src="/assets/img/edinburgh-experiment-1280.webp" srcset="/assets/img/edinburgh-experiment-960.webp 960w, /assets/img/edinburgh-experiment-1280.webp 1280w, /assets/img/edinburgh-experiment-1920.webp 1920w" sizes="(min-width: 900px) 105vw, 100vw" alt="A candle under a glass jar on Joseph Black's table in Edinburgh" width="1920" height="1080" loading="lazy"></div>
+          <div class="room__body">
+            <span class="tile tile--n"><span class="tile__n">7</span><span class="tile__sym">N</span><span class="tile__name">Nitrogen</span></span>
+            <div><span class="room__year" data-year="1772">1772</span><p class="room__place">EDINBURGH · JOSEPH BLACK'S LAB</p><h3>Trap the air a candle leaves behind</h3><p>With Daniel Rutherford: burn a candle in a closed jar and study the air that is left.</p></div>
+          </div>
+        </article>
+        <article class="room room--o">
+          <div class="room__img"><img src="/assets/img/bowood-experiment-1280.webp" srcset="/assets/img/bowood-experiment-960.webp 960w, /assets/img/bowood-experiment-1280.webp 1280w, /assets/img/bowood-experiment-1920.webp 1920w" sizes="(min-width: 900px) 105vw, 100vw" alt="Joseph Priestley behind a burning lens that focuses a beam of sunlight onto a glass vessel, Bowood House, 1774" width="1920" height="1080" loading="lazy"></div>
+          <div class="room__body">
+            <span class="tile tile--o"><span class="tile__n">8</span><span class="tile__sym">O</span><span class="tile__name">Oxygen</span></span>
+            <div><span class="room__year" data-year="1774">1774</span><p class="room__place">BOWOOD HOUSE · ENGLAND</p><h3>Focus sunlight on red calx of mercury</h3><p>With Joseph Priestley: heat the calx with a burning lens, then test the gas with a glowing splint.</p></div>
+          </div>
+        </article>
+        <article class="room room--f">
+          <div class="room__img"><img src="/assets/img/paris-experiment-1280.webp" srcset="/assets/img/paris-experiment-960.webp 960w, /assets/img/paris-experiment-1280.webp 1280w, /assets/img/paris-experiment-1920.webp 1920w" sizes="(min-width: 900px) 105vw, 100vw" alt="Henri Moissan's bench in Paris, 1886: a platinum cell wired to a battery, a knife switch and a glowing lamp" width="1920" height="1080" loading="lazy"></div>
+          <div class="room__body">
+            <span class="tile tile--f"><span class="tile__n">9</span><span class="tile__sym">F</span><span class="tile__name">Fluorine</span></span>
+            <div><span class="room__year" data-year="1886">1886</span><p class="room__place">PARIS · HENRI MOISSAN'S LAB</p><h3>Pass a current through a platinum cell</h3><p>With Henri Moissan: free fluorine, the element that resisted chemists for seventy years.</p></div>
+          </div>
+        </article>
+        <article class="room room--c">
+          <div class="room__img"><img src="/assets/img/carbon-tunnel-1280.webp" srcset="/assets/img/carbon-tunnel-960.webp 960w, /assets/img/carbon-tunnel-1280.webp 1280w, /assets/img/carbon-tunnel-1920.webp 1920w" sizes="(min-width: 900px) 105vw, 100vw" alt="A mine tunnel in ELEMENTZ with wooden props and rails, lit by lamps" width="1920" height="1080" loading="lazy"></div>
+          <div class="room__body">
+            <span class="tile tile--c"><span class="tile__n">6</span><span class="tile__sym">C</span><span class="tile__name">Carbon</span></span>
+            <div><span class="room__year">Next</span><p class="room__place">THE CARBON MINE</p><h3>A mine you can already walk</h3><p>The tunnels are built. Its puzzle is the next thing we make.</p></div>
+          </div>
+        </article>
+        <article class="room room--end">
+          <div class="room__body">
+            <p class="eyebrow" style="--c: var(--gold)">Try one now</p>
+            <h3>Run Priestley's oxygen test in your browser.</h3>
+            <a class="btn btn--hot" data-magnetic href="/elementz/#experiment">Try the experiment<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="link" href="/elementz/">Explore ELEMENTZ</a>
+          </div>
+        </article>
+      </div>
+      <div class="rooms__bar" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <section class="section statement" id="mission" aria-labelledby="mission-h">
+    <div class="statement__bg"><img src="/assets/img/edinburgh-furnace-1920.webp" srcset="/assets/img/edinburgh-furnace-960.webp 960w, /assets/img/edinburgh-furnace-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" loading="lazy"></div>
+    <div class="wrap">
+      <p class="eyebrow" style="--c: var(--pink); justify-content: center">Our mission</p>
+      <h2 id="mission-h" data-split>To make every learner <em>the hero of their story.</em></h2>
+      <p class="statement__text" data-words>It is the one rule behind everything we make. The student runs the experiment, walks the palace and makes the call. We build the room, the rules and the story around them.</p>
+      <a class="link" href="#studio">Meet the studio<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </section>
+
+  <section class="section" id="quiz" aria-labelledby="quiz-h" hidden>
+    <div class="wrap">
+      <div class="head head--split">
+        <div><p class="eyebrow" style="--c: var(--gold)">Mini game</p><h2 class="h2" id="quiz-h" data-split>Name the <em style="--c: var(--gold)">element.</em></h2></div>
+        <p class="lead" data-rise>Six clues from the history of chemistry. Pick the tile that fits.</p>
+      </div>
+      <div class="quiz__box" data-quiz data-rise>
+        <div class="quiz__fx" aria-hidden="true"></div>
+        <div class="quiz__top"><span data-q-n>1 / 6</span><span class="quiz__score" data-q-score>Score 0</span></div>
+        <p class="quiz__clue" data-q-clue tabindex="-1" aria-live="polite">In 1774 Joseph Priestley focused sunlight on red calx of mercury and freed me. A candle burned brighter in me.</p>
+        <div class="quiz__tiles" role="group" aria-label="Choose an element"><button class="tile tile--h" type="button" data-sym="H"><span class="tile__n">1</span><span class="tile__sym">H</span><span class="tile__name">Hydrogen</span></button><button class="tile tile--he" type="button" data-sym="He"><span class="tile__n">2</span><span class="tile__sym">He</span><span class="tile__name">Helium</span></button><button class="tile tile--c" type="button" data-sym="C"><span class="tile__n">6</span><span class="tile__sym">C</span><span class="tile__name">Carbon</span></button><button class="tile tile--n" type="button" data-sym="N"><span class="tile__n">7</span><span class="tile__sym">N</span><span class="tile__name">Nitrogen</span></button><button class="tile tile--o" type="button" data-sym="O"><span class="tile__n">8</span><span class="tile__sym">O</span><span class="tile__name">Oxygen</span></button><button class="tile tile--f" type="button" data-sym="F"><span class="tile__n">9</span><span class="tile__sym">F</span><span class="tile__name">Fluorine</span></button></div>
+        <p class="quiz__msg" data-q-msg role="status"></p>
+        <button class="btn btn--ghost" type="button" data-q-next hidden>Next clue</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="storypalace" aria-labelledby="storypalace-h">
+    <div class="wrap sp">
+      <div>
+        <p class="eyebrow" style="--c: var(--teal)">03 · StoryPalace</p>
+        <h2 class="h2" id="storypalace-h" data-split>Learn a list by <em style="--c: var(--teal)">walking a room.</em></h2>
+        <div class="steps" role="tablist" aria-label="How StoryPalace works">
+          <button class="step" role="tab" id="st-1" aria-controls="sp-screens" aria-selected="true" data-shot="0"><span class="step__n">01</span><b>Pick a room</b><span>Your own home, your school, a photo of a real place, or one of nine ready-made rooms.</span></button>
+          <button class="step" role="tab" id="st-2" aria-controls="sp-screens" aria-selected="false" data-shot="1"><span class="step__n">02</span><b>Place your memories</b><span>Click a spot and give each thing a strange picture. For Mars, a Mars bar melts across the rug.</span></button>
+          <button class="step" role="tab" id="st-3" aria-controls="sp-screens" aria-selected="false" data-shot="2"><span class="step__n">03</span><b>Walk it, then test yourself</b><span>Go round in order. The test hides the pictures and counts what you remember.</span></button>
+        </div>
+        <div class="badges"><span class="tag">Free</span><span class="tag">Offline</span><span class="tag">No account</span><span class="tag">MIT licence</span><span class="tag">Windows · macOS · Linux</span></div>
+        <div class="btn-row"><a class="btn btn--hot" data-magnetic href="/storypalace/#download">Get StoryPalace</a><a class="link" href="https://github.com/nipanko/StoryPalace">Read the code on GitHub</a></div>
+      </div>
+      <div class="window" data-rise>
+        <div class="window__bar" aria-hidden="true"><i></i><i></i><i></i><span>StoryPalace 1.2.0</span></div>
+        <div class="window__screens" id="sp-screens" role="tabpanel" aria-live="polite">
+          <img class="is-on" src="/assets/img/sp-rooms-1440.webp" srcset="/assets/img/sp-rooms-960.webp 960w, /assets/img/sp-rooms-1440.webp 1440w" sizes="(min-width: 960px) 56vw, 92vw" alt="StoryPalace's room picker with nine ready-made rooms" width="1440" height="900" loading="lazy">
+          <img src="/assets/img/sp-pictures-1440.webp" srcset="/assets/img/sp-pictures-960.webp 960w, /assets/img/sp-pictures-1440.webp 1440w" sizes="(min-width: 960px) 56vw, 92vw" alt="StoryPalace's picture picker, searching emoji for a memory" width="1440" height="900" loading="lazy">
+          <img src="/assets/img/sp-walk-1440.webp" srcset="/assets/img/sp-walk-960.webp 960w, /assets/img/sp-walk-1440.webp 1440w" sizes="(min-width: 960px) 56vw, 92vw" alt="StoryPalace running a course: the living room with a numbered path, and the card for Mars, planet 4" width="1440" height="900" loading="lazy">
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="cin-main" id="main">
-
-    <!-- ========== TRUST STRIP ========== -->
-    <div class="container">
-      <ul class="trust-strip" aria-label="Company credentials" style="list-style:none">
-        <li class="trust-item">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-          DPIIT-recognised startup
-        </li>
-        <li class="trust-item">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
-          Incubated at STPI OctaNE, Aizawl
-        </li>
-        <li class="trust-item">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-          Made in Assam, India
-        </li>
-      </ul>
-    </div>
-
-    <!-- ========== OUR GAMES AND APPS ========== -->
-    <section class="cin-section" id="games">
-      <div class="container">
-        <div class="cin-section-header">
-          <h2>Our Games <span class="text-gradient-pink">and Apps</span></h2>
-          <p class="cin-section-desc">Everything we make starts from one idea: you learn best when you are busy playing.</p>
-        </div>
-        <div class="games-grid">
-          <a class="game-tile" href="#game">
-            <div class="game-tile-media">
-              <picture>
-                <source srcset="assets/images/elementz-hero.webp" type="image/webp">
-                <img class="cover" src="assets/images/elementz-hero.jpg" alt="ELEMENTZ concept art: a glowing chamber where elements are mixed" width="1600" height="893" loading="lazy" decoding="async">
-              </picture>
-              <span class="tile-status">In development</span>
-            </div>
-            <div class="game-tile-body">
-              <p class="game-tile-kind">Game · PC, mobile and web</p>
-              <h3>ELEMENTZ</h3>
-              <p>A chemistry adventure for Classes 8 to 10. Run real reactions to solve the puzzles of a broken world.</p>
-              <span class="game-tile-link">Explore the game <svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-            </div>
-          </a>
-          <a class="game-tile" href="#storypalace">
-            <div class="game-tile-media">
-              <img class="app-icon" src="assets/images/storypalace-icon.png" alt="StoryPalace app icon" width="256" height="256" loading="lazy">
-              <span class="tile-status tile-status--live">Out now · Free</span>
-            </div>
-            <div class="game-tile-body">
-              <p class="game-tile-kind">App · Windows, macOS and Linux</p>
-              <h3>StoryPalace</h3>
-              <p>Remember lists, speeches and study notes by building a memory palace and walking through it.</p>
-              <span class="game-tile-link">See the app <svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-            </div>
-          </a>
-        </div>
+  <section class="section lab" id="lab" aria-labelledby="lab-h">
+    <div class="wrap">
+      <div class="head head--split">
+        <div><p class="eyebrow" style="--c: var(--gold)">04 · Storybook Lab</p><h2 class="h2" id="lab-h" data-split>Interactive R&amp;D: <em style="--c: var(--gold)">questions we build answers to.</em></h2></div>
+        <p class="lead" data-rise>Storybook Lab is where we try new kinds of interactive learning before they become products. Each one starts as a question. Tap a card to turn it over.</p>
       </div>
-    </section>
-
-    <!-- ========== UPCOMING GAME: ELEMENTZ ========== -->
-    <section class="cin-section" id="game">
-      <div class="container">
-        <div class="cin-section-header">
-          <p class="cin-label-badge cin-label-badge--mint">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            FLAGSHIP UPCOMING GAME
-          </p>
-          <h2>Introducing <span class="text-gradient-mint">ELEMENTZ</span></h2>
-          <p class="cin-section-desc">Our debut game. Master the periodic table, harness molecular reactions, and bend the laws of chemistry to solve the mysteries of a living world.</p>
-        </div>
-
-        <!-- ELEMENTZ Master Showcase Card -->
-        <article class="elementz-showcase-card" id="elementzShowcase">
-          <!-- Top Media Showcase -->
-          <div class="elementz-media-container">
-            <img src="assets/images/elementz-hero.jpg" alt="ELEMENTZ game concept art showing elemental alchemy chamber with neon chemistry magic" class="elementz-hero-image" loading="lazy" width="1280" height="720">
-            <div class="elementz-media-overlay"></div>
-
-            <!-- Floating Status Bar -->
-            <div class="elementz-floating-header">
-              <div class="elementz-status-pill">
-                <span class="status-pulse-dot"></span>
-                <span>IN ACTIVE DEVELOPMENT</span>
-              </div>
-              <div class="elementz-tech-pill">
-                <span>STORYBOOK ORIGINAL</span>
-              </div>
-            </div>
-
-            <!-- Media Banner Title Overlay -->
-            <div class="elementz-media-caption">
-              <div class="elementz-logo-badge">ELEMENTZ</div>
-              <p class="elementz-subtitle">The Chemistry & Elemental Adventure</p>
-            </div>
-          </div>
-
-          <!-- Content Body -->
-          <div class="elementz-content-body">
-            <!-- Lore & Concept -->
-            <div class="elementz-overview">
-              <div class="overview-text">
-                <h3>Where Science Feels Like Magic</h3>
-                <p>
-                  In the fractured universe of <strong>ELEMENTZ</strong>, natural elements are scattered across ruined temples and volatile biomes. As an Elemental Alchemist, you don't just solve puzzles—you conduct real chemical reactions. Combine hydrogen and oxygen to forge water, trigger exothermic detonations to shatter crystalline gates, conduct electricity through noble metals, and manipulate states of matter in real-time.
-                </p>
-              </div>
-
-              <!-- Platforms & Engine -->
-              <div class="elementz-meta-box">
-                <span class="meta-label">TARGET PLATFORMS</span>
-                <div class="platform-tags">
-                  <span class="platform-chip">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489l.86-3.528A6.002 6.002 0 0 1 6 12c0-3.314 2.686-6 6-6s6 2.686 6 6c0 3.003-2.206 5.485-5.086 5.928l.859 3.528C18.665 20.218 22 16.488 22 12c0-5.523-4.477-10-10-10z"/></svg>
-                    PC / Steam
-                  </span>
-                  <span class="platform-chip">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                    Mobile (iOS & Android)
-                  </span>
-                  <span class="platform-chip">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                    WebGL Demo
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 3 Core Gameplay Pillars -->
-            <div class="elementz-pillars-grid">
-              <div class="pillar-card">
-                <div class="pillar-icon-box pillar-icon--mint">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><line x1="10.4" y1="10.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="13.6" y2="10.4"/></svg>
-                </div>
-                <h4>Interactive Periodic Fusion</h4>
-                <p>Experiment with real elements. Mix alkali metals with moisture to ignite bursts, or synthesize acidic compounds to corrode obstacles.</p>
-              </div>
-
-              <div class="pillar-card">
-                <div class="pillar-icon-box pillar-icon--blue">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                </div>
-                <h4>Dynamic State Mechanics</h4>
-                <p>Freeze flowing rivers into solid ice bridges, boil toxic swamps into harvestable gas, and manipulate phase shifts in real time.</p>
-              </div>
-
-              <div class="pillar-card">
-                <div class="pillar-icon-box pillar-icon--pink">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                </div>
-                <h4>Zero Rote Memorization</h4>
-                <p>No boring flashcards. Atomic numbers, valencies, and bond types are discovered through puzzles that test intuition and creativity.</p>
-              </div>
-            </div>
-
-            <!-- Try it: a taste of how ELEMENTZ teaches -->
-            <div class="mix" id="game">
-              <div class="mix-panel">
-                <h4>Try it: mix a molecule</h4>
-                <p class="mix-intro">A small taste of how the game teaches. Read the formula, pick the atoms, press Mix.</p>
-                <div class="mix-target" aria-live="polite">
-                  <span class="mix-round" id="gameRound">Round 1 of 6</span>
-                  <p class="mix-ask">Make <strong id="gameName">water</strong></p>
-                  <p class="mix-formula" id="gameFormula" aria-label="Formula: H 2 O">H<sub>2</sub>O</p>
-                </div>
-                <div class="mix-tray" role="group" aria-label="Atoms you can add">
-                  <button type="button" class="atom atom-h" data-atom="H"><small>1</small>H<span>Hydrogen</span></button>
-                  <button type="button" class="atom atom-c" data-atom="C"><small>6</small>C<span>Carbon</span></button>
-                  <button type="button" class="atom atom-n" data-atom="N"><small>7</small>N<span>Nitrogen</span></button>
-                  <button type="button" class="atom atom-o" data-atom="O"><small>8</small>O<span>Oxygen</span></button>
-                  <button type="button" class="atom atom-na" data-atom="Na"><small>11</small>Na<span>Sodium</span></button>
-                  <button type="button" class="atom atom-cl" data-atom="Cl"><small>17</small>Cl<span>Chlorine</span></button>
-                </div>
-                <div class="mix-flask">
-                  <p class="mix-flask-label">In your flask <span id="gameCount">(empty)</span></p>
-                  <ul class="mix-picked" id="gamePicked" aria-label="Atoms in your flask. Select one to remove it."></ul>
-                </div>
-                <div class="mix-actions">
-                  <button type="button" class="btn-primary-glow" id="gameMix"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-flask"/></svg> Mix</button>
-                  <button type="button" class="btn-glass" id="gameClear">Empty the flask</button>
-                </div>
-                <p class="mix-msg" id="gameMsg" role="status"></p>
-              </div>
-              <div class="stage" id="stage">
-                <canvas id="stageCanvas" aria-hidden="true"></canvas>
-                <p class="stage-formula" id="stageFormula"></p>
-              </div>
-            </div>
-
-            <!-- Footer Action Bar -->
-            <div class="elementz-action-bar">
-              <a href="#contact" class="btn-primary-glow">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                Join Alpha Playtest & Updates
-              </a>
-              <span class="elementz-release-tag">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                Coming Soon · In Active Development
-              </span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ========== PRODUCT: STORYPALACE ========== -->
-    <section class="cin-section" id="storypalace">
-      <div class="container">
-        <div class="cin-section-header">
-          <p class="cin-label-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            AVAILABLE NOW · FREE
-          </p>
-          <h2>Remember Anything with StoryPalace</h2>
-          <p class="cin-section-desc">Our first released app. Turn a list, a speech or a whole chapter into a walk through a place you know, then test yourself.</p>
-        </div>
-
-        <article class="product-card" id="storypalaceCard">
-          <div class="product-body">
-            <div class="product-head">
-              <img src="assets/images/storypalace-icon.png" alt="" class="product-icon" width="68" height="68" loading="lazy">
-              <div>
-                <p class="product-kicker">Memory palace app for desktop</p>
-                <h3>StoryPalace</h3>
-              </div>
-            </div>
-
-            <p class="product-lead">Pick a room, drop a vivid picture at each spot along a path, and write the little story that ties it there. Walk the path, then recall it. This is the memory palace method, made hands-on.</p>
-
-            <ul class="product-features">
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span><strong>Ready-made rooms</strong>Living room, classroom, library, castle hall and more, or a photo of your own place.</span>
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span><strong>2D map or 3D walk</strong>Switch any time and walk through your rooms.</span>
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span><strong>Built-in recall test</strong>Get a score, see what you missed, and retest only those.</span>
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span><strong>Private and offline</strong>No account and no internet. Your palaces stay on your computer.</span>
-              </li>
-            </ul>
-
-            <div class="downloads" aria-label="Download StoryPalace">
-              <a class="dl" href="https://github.com/nipanko/StoryPalace/releases/latest" target="_blank" rel="noopener"><svg class="ic" width="26" height="26" aria-hidden="true"><use href="#i-windows"/></svg><span><small>Download for</small>Windows</span></a>
-              <a class="dl" href="https://github.com/nipanko/StoryPalace/releases/latest" target="_blank" rel="noopener"><svg class="ic" width="26" height="26" aria-hidden="true"><use href="#i-apple"/></svg><span><small>Download for</small>macOS</span></a>
-              <a class="dl" href="https://github.com/nipanko/StoryPalace/releases/latest" target="_blank" rel="noopener"><svg class="ic" width="26" height="26" aria-hidden="true"><use href="#i-linux"/></svg><span><small>Download for</small>Linux</span></a>
-            </div>
-            <p class="product-note">Downloads open our GitHub releases page. Pick the file for your computer: the <em>Setup .exe</em> for Windows 10 and 11, the <em>macOS .zip</em>, or the <em>Linux .tar.gz</em>. By downloading you agree to our <a href="terms.html">Terms of Use</a>.</p>
-          </div>
-
-          <div class="reel" id="reel">
-            <video id="reelVideo" playsinline preload="metadata" poster="assets/images/storypalace-poster.jpg" aria-label="StoryPalace in 55 seconds: remembering the eight planets with one house">
-              <source src="assets/storypalace-reel.mp4" type="video/mp4">
-            </video>
-            <button type="button" class="reel-big" id="reelBig" aria-label="Play the StoryPalace video with sound"><svg class="ic" width="32" height="32" aria-hidden="true"><use href="#i-play"/></svg></button>
-            <span class="reel-tag" id="reelTag">55 sec · hover to preview</span>
-            <div class="reel-bar" id="reelBar">
-              <button type="button" class="reel-btn" id="reelPlay" aria-label="Pause"><svg class="ic icon-pause" width="20" height="20" aria-hidden="true"><use href="#i-pause"/></svg><svg class="ic icon-play" width="20" height="20" aria-hidden="true"><use href="#i-play"/></svg></button>
-              <input type="range" class="reel-seek" id="reelSeek" min="0" max="1000" value="0" step="1" aria-label="Video position">
-              <span class="reel-time" id="reelTime">0:00</span>
-              <button type="button" class="reel-btn" id="reelMute" aria-label="Mute"><svg class="ic icon-sound" width="20" height="20" aria-hidden="true"><use href="#i-sound"/></svg><svg class="ic icon-mute" width="20" height="20" aria-hidden="true"><use href="#i-mute"/></svg></button>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ========== OUR MISSION ========== -->
-    <section class="cin-section" id="about">
-      <div class="container">
-        <div class="cin-section-header">
-          <p class="cin-label-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
-            OUR MISSION
-          </p>
-          <h2>To Make Every Learner the Hero of Their Story</h2>
-          <p class="cin-section-desc">We believe education shouldn't feel like a chore. By merging deep game mechanics with rigorous storytelling, we turn learning into an adventure.</p>
-        </div>
-
-        <div class="mission-cards-grid">
-          <div class="mission-value-card">
-            <div class="value-icon-wrapper value-icon--cyan">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
-            </div>
-            <h3>Compelling Story</h3>
-            <p>Every scientific principle begins with a mystery. A narrative foundation gives players a reason to care, wonder, and explore further.</p>
-          </div>
-
-          <div class="mission-value-card">
-            <div class="value-icon-wrapper value-icon--pink">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
-            </div>
-            <h3>Tactile Play</h3>
-            <p>Interactive mechanics turn abstract theory into muscle memory. Experiment without fear of failure—test, adapt, and learn through doing.</p>
-          </div>
-
-          <div class="mission-value-card">
-            <div class="value-icon-wrapper value-icon--gold">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-            </div>
-            <h3>True Discovery</h3>
-            <p>The eureka moment is sacred. When players solve puzzles on their own, the knowledge stays with them for life.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== FOUNDER ========== -->
-    <section class="cin-section" id="founder">
-      <div class="container">
-        <div class="cin-section-header">
-          <p class="cin-label-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            LEADERSHIP
-          </p>
-          <h2>Meet the Founder</h2>
-          <p class="cin-section-desc">Behind Storybook Interactive is a passionate vision for games that inspire genuine curiosity.</p>
-        </div>
-
-        <div class="founder-spotlight-card">
-          <!-- Founder Insignia / Stylized Visual Avatar -->
-          <div class="founder-avatar-frame">
-            <div class="founder-insignia-ring">
-              <img src="StorybookInteractiveLOGO.svg" alt="Storybook Interactive Logo" class="founder-crest-img" width="84" height="84">
-            </div>
-            <div class="founder-status-badge">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
-              STUDIO DIRECTOR
-            </div>
-          </div>
-
-          <!-- Founder Info -->
-          <div class="founder-bio-content">
-            <div class="founder-headline">
-              <h3>Nipanko Nath Mazumder</h3>
-              <p class="founder-title-text">Founder & Game Director · Storybook Interactive Private Limited</p>
-            </div>
-
-            <blockquote class="founder-quote">
-              "The best way to teach anything isn't through lectures or flashcards—it's by creating a world so thrilling that learning becomes an unavoidable side effect of having fun."
-            </blockquote>
-
-            <p class="founder-narrative">
-              Nipanko founded <strong>Storybook Interactive</strong> with a singular mission: to make world-class educational games from India that compete globally in quality, aesthetics, and pure gameplay fun. With <strong>ELEMENTZ</strong> as the studio's debut flagship title, we're blending molecular chemistry with game design to show that science is the most magical adventure of all.
-            </p>
-
-            <div class="founder-footer-links">
-              <a href="mailto:nipanko@storybookinteractive.com" class="founder-contact-chip">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                nipanko@storybookinteractive.com
-              </a>
-              <span class="founder-location-chip">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                India 🇮🇳
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== FAQ ========== -->
-    <section class="cin-section" id="faq">
-      <div class="container">
-        <div class="cin-section-header">
-          <h2>Questions <span class="text-gradient-pink">People Ask</span></h2>
-        </div>
-        <div class="faq-list">
-          <details>
-            <summary>What is Storybook Interactive? <svg class="ic" width="20" height="20" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <p>Storybook Interactive Private Limited is an independent educational game studio from Hailakandi, Assam, India, founded in 2026 by Nipanko Nath Mazumder. We make games where the learning is the gameplay. We are a DPIIT-recognised startup, incubated at STPI OctaNE, Aizawl.</p>
-          </details>
-          <details>
-            <summary>What is ELEMENTZ? <svg class="ic" width="20" height="20" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <p>ELEMENTZ is our upcoming first-person chemistry adventure game for students in Classes 8 to 10. You explore a world and run real chemical reactions to solve its puzzles, so the periodic table is learned by playing, not by rote.</p>
-          </details>
-          <details>
-            <summary>When does ELEMENTZ come out? <svg class="ic" width="20" height="20" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <p>ELEMENTZ is in active development and has no release date yet. It is planned for PC (Steam), Android, iOS and the web. <a href="#contact">Write to us</a> to join a playtest.</p>
-          </details>
-          <details>
-            <summary>What is StoryPalace? <svg class="ic" width="20" height="20" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <p>StoryPalace is a free desktop app for remembering lists, speeches and study notes with the memory palace method, also called the method of loci. You place a picture at each spot along a path through a room, walk the path, then test your recall.</p>
-          </details>
-          <details>
-            <summary>Is StoryPalace free, and what does it run on? <svg class="ic" width="20" height="20" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <p>Yes, StoryPalace is free. It runs on Windows 10 and 11, macOS 10.13 or later, and Linux (x86_64). Download it from our <a href="https://github.com/nipanko/StoryPalace/releases/latest" target="_blank" rel="noopener">GitHub releases page</a>.</p>
-          </details>
-          <details>
-            <summary>Does StoryPalace or this website collect my data? <svg class="ic" width="20" height="20" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <p>No. StoryPalace works offline with no account, and your palaces stay on your computer. This website has no cookies, no analytics and no ads. Details are in our <a href="privacy.html">Privacy Policy</a>.</p>
-          </details>
-          <details>
-            <summary>Can schools and teachers work with you? <svg class="ic" width="20" height="20" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <p>Yes. We are looking for teachers and schools to try ELEMENTZ with students in Classes 8 to 10. <a href="mailto:nipanko@storybookinteractive.com?subject=School%20pilot">Email us</a> to plan a pilot.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== CONTACT ========== -->
-    <section class="cin-section" id="contact">
-      <div class="container">
-        <div class="cin-section-header">
-          <p class="cin-label-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-            GET IN TOUCH
-          </p>
-          <h2>Let's Build the Future of Play</h2>
-          <p class="cin-section-desc">Interested in ELEMENTZ alpha access, studio partnerships, or just want to say hello? Drop us a note.</p>
-        </div>
-
-        <div class="contact-glass-card">
-          <form class="contact-form" id="contactForm" aria-label="Studio contact form">
-            <div class="form-group">
-              <label for="contact-name" class="form-label">Your Name</label>
-              <div class="input-icon-wrapper">
-                <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                <input type="text" id="contact-name" name="name" placeholder="Your full name" autocomplete="name" required>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="contact-email" class="form-label">Email Address</label>
-              <div class="input-icon-wrapper">
-                <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                <input type="email" id="contact-email" name="email" placeholder="you@domain.com" autocomplete="email" required>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="contact-message" class="form-label">Message</label>
-              <div class="input-icon-wrapper">
-                <textarea id="contact-message" name="message" rows="4" placeholder="Tell us about your idea, playtest interest, or collaboration..." required></textarea>
-              </div>
-            </div>
-
-            <p class="form-privacy">
-              This form opens your own email app. Nothing is sent or stored by this website. We use your name, email and message only to reply to you. See our <a href="privacy.html">Privacy Policy</a>. If you are under 18, please ask a parent or guardian to write to us.
-            </p>
-
-            <button type="submit" class="btn-primary-glow btn-submit" id="contactSubmit">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-              Send Message
+      <ol class="lab__cards">
+          <li class="lab__card" style="--c: var(--teal)">
+            <button class="lab__flip" type="button" aria-expanded="false">
+              <span class="lab__face lab__face--front"><span class="tag tag--hot">In development</span><span class="lab__q">Can a whole class play one game on one projector?</span><span class="lab__hint">Turn over</span></span>
+              <span class="lab__face lab__face--back"><span class="lab__a">Storybook Classroom: 10-minute science games a teacher runs on the class projector. Teams play together, with no student devices and no student accounts.</span><span class="lab__hint">Turn back</span></span>
             </button>
-            <p id="formStatus" class="form-status" aria-live="polite"></p>
-          </form>
+            <a class="link" href="mailto:nipanko@storybookinteractive.com?subject=Storybook%20Classroom">Teachers, write to us<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </li>
+          <li class="lab__card" style="--c: var(--pink)">
+            <button class="lab__flip" type="button" aria-expanded="false">
+              <span class="lab__face lab__face--front"><span class="tag tag--hot">Playtesting</span><span class="lab__q">Does running an experiment teach more than reading about it?</span><span class="lab__hint">Turn over</span></span>
+              <span class="lab__face lab__face--back"><span class="lab__a">ELEMENTZ: students stand at the bench where an element was found and run the experiment themselves. Playtests with students will tell us what sticks.</span><span class="lab__hint">Turn back</span></span>
+            </button>
+            <a class="link" href="/elementz/">See ELEMENTZ<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </li>
+          <li class="lab__card" style="--c: var(--gold)">
+            <button class="lab__flip" type="button" aria-expanded="false">
+              <span class="lab__face lab__face--front"><span class="tag tag--hot">Released</span><span class="lab__q">Can a room you know hold what you need to learn?</span><span class="lab__hint">Turn over</span></span>
+              <span class="lab__face lab__face--back"><span class="lab__a">StoryPalace: put each fact in a room, walk the path, then test yourself. It is free and open source, so anyone can read how it works.</span><span class="lab__hint">Turn back</span></span>
+            </button>
+            <a class="link" href="/storypalace/">Get StoryPalace<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </li>
+      </ol>
+    </div>
+  </section>
 
-          <div class="direct-email-bar">
-            <span>Or reach us directly via email:</span>
-            <a href="mailto:nipanko@storybookinteractive.com" class="direct-email-link">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              nipanko@storybookinteractive.com
-            </a>
-            <a href="https://www.instagram.com/storybook.interactive/" target="_blank" rel="noopener" class="direct-email-link social-link"><svg class="ic" width="16" height="16" aria-hidden="true"><use href="#i-instagram"/></svg> @storybook.interactive</a>
-          </div>
+  <section class="section" id="schools" aria-labelledby="schools-h">
+    <div class="wrap">
+      <div class="head head--split">
+        <div>
+          <p class="eyebrow" style="--c: var(--gold)">05 · Schools</p>
+          <h2 class="h2" id="schools-h" data-split>Playtest ELEMENTZ at <em style="--c: var(--gold)">your school.</em></h2>
         </div>
+        <p class="lead" data-rise>The first school pilots are free. Three steps, and we do the setting up.</p>
       </div>
-    </section>
-  </main>
+      <ol class="stack">
+        <li class="scard" style="--i: 0; --c: var(--pink)">
+          <div class="scard__body"><span class="scard__n">01</span><div><h3>An email from your school</h3><p>Tell us the school, the class and how many lab computers you have.</p></div></div>
+          <div class="scard__img"><img src="/assets/img/lab-board-960.webp" srcset="/assets/img/lab-board-960.webp 960w, /assets/img/lab-board-1280.webp 1280w" sizes="(min-width: 800px) 54vw, 100vw" alt="The ELEMENTZ chemistry lab seen from the benches, with a chalkboard of reactions and a periodic table" width="1920" height="1080" loading="lazy"></div>
+        </li>
+        <li class="scard" style="--i: 1; --c: var(--teal)">
+          <div class="scard__body"><span class="scard__n">02</span><div><h3>The playtest build</h3><p>ELEMENTZ runs on Windows PCs. We send the build and help you set it up.</p></div></div>
+          <div class="scard__img"><img src="/assets/img/lab-960.webp" srcset="/assets/img/lab-960.webp 960w, /assets/img/lab-1280.webp 1280w" sizes="(min-width: 800px) 54vw, 100vw" alt="The ELEMENTZ chemistry lab: benches with glassware, coloured stools and a periodic table on the wall" width="1920" height="1080" loading="lazy"></div>
+        </li>
+        <li class="scard" style="--i: 2; --c: var(--gold)">
+          <div class="scard__body"><span class="scard__n">03</span><div><h3>A call after the class</h3><p>What students did, where they got stuck, and what we should change.</p></div></div>
+          <div class="scard__img"><img src="/assets/img/edinburgh-rutherford-960.webp" srcset="/assets/img/edinburgh-rutherford-960.webp 960w, /assets/img/edinburgh-rutherford-1280.webp 1280w" sizes="(min-width: 800px) 54vw, 100vw" alt="Daniel Rutherford at a chalkboard that asks what the air left after a candle burns is made of" width="1920" height="1080" loading="lazy"></div>
+        </li>
+      </ol>
+      <div class="after"><a class="btn btn--hot" data-magnetic href="mailto:nipanko@storybookinteractive.com?subject=ELEMENTZ%20school%20playtest">Ask for a school pilot</a><p>Parents and students can write too. If you are under 18, write with a parent or teacher.</p></div>
+    </div>
+  </section>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="cin-footer" role="contentinfo">
-    <div class="container">
-      <div class="cin-footer-inner">
-        <a href="#home" class="cin-footer-brand">
-          <img src="StorybookInteractiveLOGO.svg" alt="Storybook Interactive Logo" width="46" height="46" class="footer-logo-img">
-          <span>STORYBOOK <span class="text-gradient-pink">INTERACTIVE</span></span>
-        </a>
-        <p class="cin-footer-tagline">"Making Learning Fun Through Play."</p>
-
-        <nav class="cin-footer-links" aria-label="Footer navigation">
-          <a href="#games">Games</a>
-          <a href="#game">ELEMENTZ</a>
-          <a href="#storypalace">StoryPalace</a>
-          <a href="#about">Mission</a>
-          <a href="#faq">FAQ</a>
-          <a href="#contact">Contact</a>
-          <a href="https://www.instagram.com/storybook.interactive/" target="_blank" rel="noopener">Instagram</a>
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="terms.html">Terms of Use</a>
-        </nav>
-
-        <address class="cin-footer-legal">
-          <strong>Storybook Interactive Private Limited</strong> · CIN U62011AS2026PTC031176<br>
-          Registered office: Ward No-13, College Road, Hailakandi, Assam 788151, India<br>
-          Email: <a href="mailto:nipanko@storybookinteractive.com">nipanko@storybookinteractive.com</a>
-        </address>
-
-        <p class="cin-footer-copy">© 2026 Storybook Interactive Private Limited · All rights reserved.</p>
+  <section class="section" id="studio" aria-labelledby="studio-h">
+    <div class="wrap">
+      <div class="head head--split">
+        <div>
+          <p class="eyebrow" style="--c: var(--lime)">06 · The studio</p>
+          <h2 class="h2" id="studio-h" data-split>A learning studio, <em style="--c: var(--lime)">not a single game.</em></h2>
+        </div>
+        <p class="lead" data-rise>We make games, apps and classroom tools for students in India and beyond: real game feel, the school syllabus, one price and no ads. We started in August 2026.</p>
+      </div>
+      <dl class="facts">
+        <div class="fact" data-rise><dt>FOUNDED</dt><dd>25 August 2026</dd></div>
+        <div class="fact" data-rise><dt>FOUNDER</dt><dd>Nipanko Nath Mazumder</dd></div>
+        <div class="fact" data-rise><dt>RECOGNITION</dt><dd>DPIIT-recognised startup</dd></div>
+        <div class="fact" data-rise><dt>INCUBATION</dt><dd>STPI OctaNE, Aizawl</dd></div>
+      </dl>
+    </div>
+    <div class="strip">
+      <div class="wrap strip__top"><h3>From clay model to classroom</h3><span class="strip__hint" aria-hidden="true">DRAG →</span></div>
+      <div class="strip__view" data-strip>
+        <ul class="strip__rail">
+          <li><figure class="frame"><img src="/assets/img/bowood-clay-960.webp" srcset="/assets/img/bowood-clay-640.webp 640w, /assets/img/bowood-clay-960.webp 960w" sizes="(min-width: 760px) 38vw, 80vw" alt="The Bowood House room from ELEMENTZ as an untextured clay model in Blender" width="1920" height="1080" loading="lazy"><figcaption class="tag">1 · Clay in Blender</figcaption></figure></li>
+          <li><figure class="frame"><img src="/assets/img/bowood-window-960.webp" srcset="/assets/img/bowood-window-640.webp 640w, /assets/img/bowood-window-960.webp 960w" sizes="(min-width: 760px) 38vw, 80vw" alt="The Bowood House library painted and lit, with tall windows and Joseph Priestley at his table" width="1920" height="1080" loading="lazy"><figcaption class="tag">2 · Painted and lit</figcaption></figure></li>
+          <li><figure class="frame"><img src="/assets/img/bowood-priestley-960.webp" srcset="/assets/img/bowood-priestley-640.webp 640w, /assets/img/bowood-priestley-960.webp 960w" sizes="(min-width: 760px) 38vw, 80vw" alt="Joseph Priestley as an ELEMENTZ character, in front of a chart of airs" width="1920" height="1080" loading="lazy"><figcaption class="tag">3 · A character</figcaption></figure></li>
+          <li><figure class="frame"><img src="/assets/img/bowood-experiment-960.webp" srcset="/assets/img/bowood-experiment-640.webp 640w, /assets/img/bowood-experiment-960.webp 960w" sizes="(min-width: 760px) 38vw, 80vw" alt="The finished experiment: a burning lens focusing sunlight on a bell jar" width="1920" height="1080" loading="lazy"><figcaption class="tag">4 · The experiment</figcaption></figure></li>
+          <li><figure class="frame"><img src="/assets/img/lab-board-960.webp" srcset="/assets/img/lab-board-640.webp 640w, /assets/img/lab-board-960.webp 960w" sizes="(min-width: 760px) 38vw, 80vw" alt="The ELEMENTZ classroom lab with a chalkboard and periodic table" width="1920" height="1080" loading="lazy"><figcaption class="tag">5 · Back to class</figcaption></figure></li>
+        </ul>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <!-- SCRIPTS -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/extras.js"></script>
-  <script type="importmap">
-    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
-  </script>
-  <script type="module" src="js/scene3d.js"></script>
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap faq">
+      <div class="h2-wrap">
+        <p class="eyebrow">07 · Questions</p>
+        <h2 class="h2" id="faq-h" data-split>What parents and teachers <em>ask us.</em></h2>
+      </div>
+      <div class="faq__list">
+        <details class="qa" data-rise><summary>What is Storybook Interactive?<i aria-hidden="true"></i></summary><div class="qa__a"><p>Storybook Interactive Private Limited is a learning studio in India, founded on 25 August 2026. It makes ELEMENTZ, a chemistry game for Classes 8 to 10, and StoryPalace, a free memory palace app, and is building Storybook Classroom, science games a whole class plays on one projector.</p></div></details>
+        <details class="qa" data-rise><summary>What is Storybook Lab?<i aria-hidden="true"></i></summary><div class="qa__a"><p>Storybook Lab is our research and development work on interactive learning. Each project starts as a question, such as whether a whole class can play one game on one projector, and becomes a product once it works with students.</p></div></details>
+        <details class="qa" data-rise><summary>When does the ELEMENTZ game come out?<i aria-hidden="true"></i></summary><div class="qa__a"><p>No release date yet. Windows PCs get it first, then Android.</p></div></details>
+        <details class="qa" data-rise><summary>Which school classes is ELEMENTZ for?<i aria-hidden="true"></i></summary><div class="qa__a"><p>Classes 8 to 10. The chemistry follows the CBSE and SEBA syllabus.</p></div></details>
+        <details class="qa" data-rise><summary>What will the game cost?<i aria-hidden="true"></i></summary><div class="qa__a"><p>The price is not set. The plan: one payment, no ads, no subscription.</p></div></details>
+        <details class="qa" data-rise><summary>Does the Storybook Interactive website use cookies?<i aria-hidden="true"></i></summary><div class="qa__a"><p>No. There are no cookies, no analytics and no ads, and nothing loads from other companies' servers.</p></div></details>
+      </div>
+    </div>
+  </section>
+</main>
 
+<footer class="foot" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <!--CTA-->
+    <div class="closing__cta">
+      <p class="eyebrow">Say hello</p>
+      <h2 id="close-h" data-split>Join the <em>playtest.</em></h2>
+      <p>One email is enough: your name, your school or city, and your class.</p>
+      <div class="btn-row" style="justify-content: center">
+        <a class="btn btn--hot" data-magnetic href="mailto:nipanko@storybookinteractive.com?subject=ELEMENTZ%20playtest">Join the playtest<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <button class="copy" type="button" data-copy="nipanko@storybookinteractive.com"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Copy our email</button>
+      </div>
+    </div>
+    <!--/CTA-->
+    <p class="word" aria-hidden="true"><span>S</span><span>t</span><span>o</span><span>r</span><span>y</span><span>b</span><span>o</span><span>o</span><span>k</span></p>
+    <div class="closing__links">
+      <div class="cols">
+        <div>
+          <a class="nav__logo" href="/"><img src="/assets/logo-mark-light.svg" alt="" width="22" height="34" loading="lazy">Storybook Interactive</a>
+          <p class="lede">To make every learner the hero of their story.</p>
+        </div>
+        <div><h3>GAMES</h3><ul><li><a href="/elementz/">ELEMENTZ</a></li><li><a href="/storypalace/">StoryPalace</a></li></ul></div>
+        <div><h3>STUDIO</h3><ul><li><a href="/#studio">About us</a></li><li><a href="/#lab">Storybook Lab</a></li><li><a href="/#schools">Schools</a></li><li><a href="/#faq">Questions</a></li></ul></div>
+        <div><h3>CONTACT</h3><ul><li><a href="mailto:nipanko@storybookinteractive.com">Email us</a></li><li><a href="https://www.instagram.com/storybook.interactive/">Instagram</a></li><li><a href="https://github.com/nipanko/StoryPalace">GitHub</a></li></ul></div>
+        <div><h3>LEGAL</h3><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+      </div>
+      <div class="legal">
+        <span>&copy; 2026 Storybook Interactive Private Limited · CIN U62011AS2026PTC031176</span>
+        <span>College Road, Ward No. 13, Hailakandi, Assam 788151 · <a href="mailto:nipanko@storybookinteractive.com">nipanko@storybookinteractive.com</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<dialog class="film" id="film" aria-label="Storybook Interactive brand film">
+  <form method="dialog"><button class="x" type="submit">Close<span aria-hidden="true">✕</span></button></form>
+  <video controls preload="none" playsinline poster="/assets/img/film-poster-1280.jpg" data-src="/assets/video/storybook-film.mp4"></video>
+</dialog>
+
+<dialog class="pal" id="pal" aria-label="Jump to a page">
+  <input type="search" placeholder="Where to? Try 'oxygen' or 'download'" aria-label="Search pages" autocomplete="off">
+  <ul role="listbox" aria-label="Pages">
+    <li><a href="/" role="option">Home <small>Storybook Interactive</small></a></li>
+    <li><a href="/elementz/" role="option">ELEMENTZ <small>the chemistry game</small></a></li>
+    <li><a href="/elementz/#rooms" role="option">The four rooms <small>nitrogen oxygen fluorine carbon</small></a></li>
+    <li><a href="/elementz/#experiment" role="option">Oxygen experiment <small>Bowood 1774, play it</small></a></li>
+    <li><a href="/storypalace/" role="option">StoryPalace <small>memory palace app</small></a></li>
+    <li><a href="/storypalace/#walk" role="option">Walk a palace <small>the eight planets</small></a></li>
+    <li><a href="/storypalace/#download" role="option">Download StoryPalace <small>Windows macOS Linux</small></a></li>
+    <li><a href="/#schools" role="option">School pilots <small>free playtest</small></a></li>
+    <li><a href="/#studio" role="option">The studio <small>about us</small></a></li>
+    <li><a href="/#lab" role="option">Storybook Lab <small>R&amp;D research</small></a></li>
+    <li><a href="/#quiz" role="option">Name the element <small>mini game</small></a></li>
+    <li><a href="/#faq" role="option">Questions <small>FAQ</small></a></li>
+    <li><a href="/privacy/" role="option">Privacy <small>no cookies</small></a></li>
+  </ul>
+  <p>↑ ↓ to move · Enter to open · Esc to close</p>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite"><i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5 5 9l4.5-6" fill="none" stroke="#08081c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span></span></div>
+
+<script src="/assets/vendor/gsap/gsap.min.js" defer></script>
+<script src="/assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+<script src="/assets/vendor/gsap/SplitText.min.js" defer></script>
+<script src="/assets/vendor/gsap/DrawSVGPlugin.min.js" defer></script>
+<script src="/assets/vendor/gsap/Draggable.min.js" defer></script>
+<script src="/assets/vendor/gsap/InertiaPlugin.min.js" defer></script>
+<script src="/assets/vendor/gsap/ScrambleTextPlugin.min.js" defer></script>
+<script src="/assets/v2/sb.js" defer></script>
+<script src="/assets/v2/fx.js" defer></script>
 </body>
 </html>

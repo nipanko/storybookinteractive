@@ -1,20 +1,33 @@
 # Storybook Interactive
 
-> Storybook Interactive Private Limited is an independent educational game studio from Hailakandi, Assam, India, founded in 2026 by Nipanko Nath Mazumder. It makes games where the learning is the gameplay. It is a DPIIT-recognised startup incubated at STPI OctaNE, Aizawl.
+> Storybook Interactive Private Limited is a learning studio in India. Its mission: to make every learner the hero of their story. It makes interactive games, apps and classroom tools for school students: ELEMENTZ, a chemistry game for Classes 8 to 10 in development; StoryPalace, a free memory palace app released on 13 November 2026; and Storybook Classroom, science games a whole class plays on one projector, in development.
+
+- Incorporated on 25 August 2026 (CIN U62011AS2026PTC031176). Founder: Nipanko Nath Mazumder.
+- DPIIT-recognised startup, incubated at STPI OctaNE, Aizawl.
+- The website sets no cookies, runs no analytics or ads, and loads nothing from other companies' servers.
 
 ## Products
 
-- ELEMENTZ: an upcoming first-person chemistry adventure game for students in Classes 8 to 10. Players run real chemical reactions to solve puzzles. In active development, no release date yet. Planned for PC (Steam), Android, iOS and web.
-- StoryPalace: a free desktop app for remembering lists, speeches and study notes with the memory palace method (method of loci). Works offline with no account. Runs on Windows 10 and 11, macOS 10.13 or later, and Linux x86_64. Download: https://github.com/nipanko/StoryPalace/releases/latest
+- [ELEMENTZ](https://www.storybookinteractive.com/elementz/): a first-person chemistry game for Classes 8 to 10 (CBSE and SEBA chemistry). Students walk into the labs where elements were found and run the experiments themselves: Edinburgh 1772 (nitrogen), Bowood House 1774 (oxygen), Paris 1886 (fluorine), and a carbon mine whose puzzle is still being built. In development for Windows PCs first, then Android. No release date or price yet; the plan is one payment, no ads and no subscription. The page has a browser version of Joseph Priestley's 1774 oxygen experiment.
+- [StoryPalace](https://www.storybookinteractive.com/storypalace/): a free, open-source (MIT licence) memory palace app, also called the method of loci. Pick a room, place numbered memories with pictures, walk the path in 2D or 3D, then test yourself with a retest of the ones you missed. Works offline with no account. Version 1.2.0 for Windows 10 and 11, macOS 10.13 or later and Linux x86_64. Downloads: https://github.com/nipanko/StoryPalace/releases/tag/v1.2.0
+
+## Storybook Lab
+
+- [Storybook Lab](https://www.storybookinteractive.com/#lab): the studio's research and development on interactive learning. Each project starts as a question and becomes a product once it works with students. Current projects: Storybook Classroom (in development), ELEMENTZ (playtesting), StoryPalace (released).
+
+## Schools
+
+- [School playtests](https://www.storybookinteractive.com/#schools): schools can playtest ELEMENTZ; the first school pilots are free. Write with the school's name, the class and how many lab computers it has.
 
 ## Pages
 
-- [Home](https://storybookinteractive.com/): games, a playable "mix a molecule" mini-game, StoryPalace, mission, FAQ, contact
-- [Privacy Policy](https://storybookinteractive.com/privacy.html): no cookies, no analytics, no ads; rights under India's DPDP Act, 2023
-- [Terms of Use](https://storybookinteractive.com/terms.html)
+- [Home](https://www.storybookinteractive.com/): the studio and its mission, the products, Storybook Lab, school playtests and the FAQ
+- [Privacy policy](https://www.storybookinteractive.com/privacy/): no cookies, analytics or ads; rights under India's Digital Personal Data Protection Act, 2023
+- [Terms of use](https://www.storybookinteractive.com/terms/)
 
 ## Contact
 
 - Email: nipanko@storybookinteractive.com
 - Instagram: https://www.instagram.com/storybook.interactive/
-- Registered office: Ward No-13, College Road, Hailakandi, Assam 788151, India. CIN U62011AS2026PTC031176
+- Code: https://github.com/nipanko/StoryPalace
+- Registered office: College Road, Ward No. 13, Hailakandi, Assam 788151, India

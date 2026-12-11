@@ -1,0 +1,68 @@
+/* The two playable pieces (ELEMENTZ: Priestley's oxygen test; StoryPalace: the palace walk), moved from the v1
+   site.css unchanged; this block maps the old token names onto sb.css. Scripts: assets/site/elementz.js, storypalace.js */
+.bw, .pw { --accent: var(--pink); --surface: var(--card); --r-lg: 22px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px;
+  --t-small: 15px; --t-h3: 30px; --font-text: var(--sans); --font-display: var(--serif); }
+.bw-stage { box-shadow: inset 0 0 0 1px var(--line-2); }
+.pw-stage { box-shadow: inset 0 0 0 1px var(--line-2); }
+.bw-stage { position: relative; aspect-ratio: 8 / 5; border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+.bw-svg { display: block; width: 100%; height: 100%; }
+.bw-line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bw-thick { stroke-width: 3; }
+.bw-sky { fill: #f6e7b4; }
+.bw-sun { fill: #d4af37; }
+.bw-light { fill: #d4af37; opacity: .2; }
+.bw-cone { fill: #d4af37; opacity: .42; transition: opacity .2s; }
+.bw.is-focused .bw-cone { opacity: .64; }
+#bw-spot { opacity: .5; transition: opacity .2s; }
+.bw.is-focused #bw-spot { opacity: 1; }
+.bw-glass { fill: rgb(120 170 190 / .16); stroke: var(--ink); stroke-width: 2; }
+.bw-table { fill: color-mix(in oklab, var(--ink) 8%, transparent); }
+.bw-plate { fill: color-mix(in oklab, var(--ink) 14%, transparent); stroke: var(--ink); stroke-width: 1.5; }
+.bw-dish { fill: #fbfaf6; stroke: var(--ink); stroke-width: 1.5; }
+.bw-calx { fill: #c4472c; stroke: var(--ink); stroke-width: 1.5; }
+.bw-bead { fill: #c3c7cf; stroke: var(--ink); stroke-width: 1; }
+.bw.is-live .bw-bead { opacity: 0; transition: opacity .3s; }
+.bw.is-live .bw-bead.is-on { opacity: 1; }
+.bw-gas { fill: #d4af37; opacity: 0; }
+.bw-bubble { fill: rgb(255 255 255 / .85); stroke: color-mix(in oklab, var(--ink) 40%, transparent); stroke-width: 1; }
+.bw-wood { fill: #b07a4a; stroke: var(--ink); stroke-width: 1.5; }
+.bw-ember { fill: #e8742c; }
+.bw-flame { fill: #f2a93b; stroke: #e8742c; stroke-width: 1.5; }
+.bw-flame-core { fill: #ffe7a0; }
+.bw-jar * { vector-effect: non-scaling-stroke; }
+.bw-controls { display: none; }
+.bw.is-live .bw-controls { display: block; }
+.bw-range { display: grid; gap: var(--s-2); font-size: var(--t-small); color: var(--muted); }
+.bw-range input { width: 100%; min-height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .bw-cone, #bw-spot, .bw.is-live .bw-bead { transition: none; } }
+.bw-step .rows__name { display: inline-flex; align-items: center; gap: var(--s-3); }
+.bw-step .rows__name::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--line-strong, var(--ink)); }
+.bw-step.is-active .rows__name::before { background: var(--accent); border-color: var(--accent); }
+.bw-step.is-done .rows__name::before { background: var(--ink); border-color: var(--ink); }
+.bw-status { min-height: 3.4em; margin: 0; }
+.pw-stage { position: relative; aspect-ratio: 640 / 456; border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+.pw-svg { display: block; width: 100%; height: 100%; }
+.pw-rooms rect { fill: color-mix(in oklab, var(--ink) 5%, transparent); stroke: color-mix(in oklab, var(--ink) 28%, transparent); stroke-width: 2; }
+.pw-furniture > * { fill: color-mix(in oklab, var(--ink) 10%, transparent); }
+.pw-labels text { fill: var(--muted); font: 500 18px var(--font-text); }
+.pw-route-base { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 4 8; stroke-linecap: round; opacity: .55; }
+.pw-route { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.pw-start { fill: var(--accent); }
+.pw-marker circle { fill: none; stroke: var(--accent); stroke-width: 3.5; }
+.pw-stop__ring { fill: var(--bg); stroke: color-mix(in oklab, var(--ink) 45%, transparent); stroke-width: 2; }
+.pw-stop__icon, .pw-stop__q { opacity: 0; transition: opacity .2s; }
+.pw.is-live .pw-stop { opacity: .45; }
+.pw.is-live .pw-stop:is(.is-seen, .is-quiz) { opacity: 1; }
+.pw-stop.is-seen .pw-stop__icon { opacity: 1; }
+.pw-stop.is-quiz:not(.is-seen) .pw-stop__q { opacity: 1; }
+.pw-stop__q { fill: var(--muted); font: 600 16px var(--font-text); text-anchor: middle; }
+.pw-stop__badge { fill: var(--ink); }
+.pw-stop__n { fill: var(--bg); font: 600 10px var(--font-text); text-anchor: middle; }
+.pw-stop.is-got .pw-stop__ring { stroke: #7cc79a; stroke-width: 3; }
+.pw-stop.is-missed .pw-stop__ring { stroke: #e58b7c; stroke-width: 3; }
+.pw-i { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pw-card { min-height: 10em; }
+.pw-title { font-family: var(--font-display); font-size: var(--t-h3); line-height: 1.15; margin: var(--s-2) 0 var(--s-3); }
+.pw-score { min-height: 1.6em; margin: var(--s-4) 0 0; }
+@media (max-width: 639px) { .pw-labels, .pw-stop__badge, .pw-stop__n { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pw-stop__icon, .pw-stop__q { transition: none; } }

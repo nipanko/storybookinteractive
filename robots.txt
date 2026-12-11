@@ -1,6 +1,18 @@
+# Storybook Interactive: https://www.storybookinteractive.com
+# Every page is public. Search engines and AI answer engines are welcome to read and cite it.
 User-agent: *
 Allow: /
-Sitemap: https://storybookinteractive.com/sitemap.xml
 
-# Storybook Interactive
-# https://storybookinteractive.com
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://www.storybookinteractive.com/sitemap.xml
