@@ -1,6 +1,6 @@
 # Storybook Interactive
 
-> Storybook Interactive Private Limited is a learning studio in India. Its mission: to make every learner the hero of their story. It makes interactive games, apps and classroom tools for school students: ELEMENTZ, a chemistry game for Classes 8 to 10 in development; StoryPalace, a free memory palace app released on 13 November 2026; and Storybook Classroom, science games a whole class plays on one projector, in development.
+> Storybook Interactive Private Limited is a learning studio in India. Its mission: to make every learner the hero of their story. It makes interactive games and apps for school students: ELEMENTZ, a chemistry game for Classes 8 to 10 in development; and StoryPalace, a free memory palace app released on 13 November 2026.
 
 - Incorporated on 25 August 2026 (CIN U62011AS2026PTC031176). Founder: Nipanko Nath Mazumder.
 - DPIIT-recognised startup, incubated at STPI OctaNE, Aizawl.
@@ -13,7 +13,7 @@
 
 ## Storybook Lab
 
-- [Storybook Lab](https://www.storybookinteractive.com/#lab): the studio's research and development on interactive learning. Each project starts as a question and becomes a product once it works with students. Current projects: Storybook Classroom (in development), ELEMENTZ (playtesting), StoryPalace (released).
+- [Storybook Lab](https://www.storybookinteractive.com/#lab): the studio's research and development on interactive learning. Each project starts as a question and becomes a product once it works with students. Current projects: ELEMENTZ (playtesting), StoryPalace (released).
 
 ## Schools
 

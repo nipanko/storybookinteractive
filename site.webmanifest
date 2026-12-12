@@ -1,7 +1,7 @@
 {
   "name": "Storybook Interactive",
   "short_name": "Storybook",
-  "description": "Interactive games, apps and classroom tools for learning.",
+  "description": "Interactive games and apps for learning.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#0b0b24",
