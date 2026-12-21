@@ -11,8 +11,8 @@ const { chromium } = require('playwright');
 const here = (p) => pathToFileURL(resolve(p)).href;
 const CARDS = [
   { out: 'share.jpg', img: 'assets/img/rooms-poster-1920.webp', pos: '50% 40%', title: 'Games that teach school science', line: 'ELEMENTZ and StoryPalace, by Storybook Interactive' },
-  { out: 'elementz/share.jpg', img: 'assets/img/bowood-experiment-1920.webp', pos: '50% 45%', title: 'ELEMENTZ, a chemistry adventure', line: 'Stand in the labs where the elements were found' },
-  { out: 'storypalace/share.jpg', img: 'assets/img/sp-3d-1440.webp', pos: '30% 50%', title: 'StoryPalace, a free memory palace app', line: 'Windows, macOS and Linux. Offline, open source' },
+  { out: 'elementz/share.jpg', img: 'assets/img/bowood-table-1920.webp', pos: '50% 20%', title: 'ELEMENTZ, a chemistry adventure', line: 'Stand in the labs where the elements were found' },
+  { out: 'storypalace/share.jpg', img: 'assets/img/sp-walk-1440.webp', pos: '50% 60%', side: 'right', title: 'StoryPalace, a free memory palace app', line: 'Windows, macOS and Linux. Offline, open source' },
 ];
 
 const browser = await chromium.launch({ channel: 'msedge' });
@@ -22,8 +22,8 @@ for (const c of CARDS) {
     @font-face { font-family: IS; src: url(${here('assets/fonts/instrument-serif-latin.woff2')}); }
     @font-face { font-family: IN; src: url(${here('assets/fonts/instrument-sans-latin.woff2')}); font-weight: 400 600; }
     html, body { margin: 0; width: 1200px; height: 630px; background: #0b0b24; overflow: hidden; }
-    .bg { position: absolute; inset: 24px; border-radius: 20px; background: url(${here(c.img)}) ${c.pos} / cover; }
-    .box { position: absolute; left: 56px; bottom: 56px; max-width: 640px; padding: 36px 40px; border-radius: 14px; background: #f4f1ea; color: #0b0b24; }
+    .bg { position: absolute; inset: 24px; border-radius: 20px; background: linear-gradient(#0b0b24d9, #0b0b2400 24%), url(${here(c.img)}) ${c.pos} / cover; }
+    .box { position: absolute; ${c.side || 'left'}: 56px; bottom: 56px; max-width: 640px; padding: 36px 40px; border-radius: 14px; background: #f4f1ea; color: #0b0b24; }
     h1 { margin: 0; font: 400 64px/1.02 IS, Georgia, serif; letter-spacing: -0.012em; }
     p { margin: 16px 0 0; font: 500 22px/1.35 IN, system-ui, sans-serif; color: #57596a; }
     .mark { position: absolute; top: 52px; left: 56px; display: flex; align-items: center; gap: 12px; color: #f4f1ea; font: 500 22px IN, system-ui, sans-serif; text-shadow: 0 1px 8px rgb(0 0 0 / .5); }

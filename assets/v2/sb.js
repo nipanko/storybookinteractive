@@ -68,7 +68,7 @@
   if (film) {
     const v = $('video', film);
     $$('[data-film]').forEach((b) => b.addEventListener('click', () => {
-      if (!v.src) v.src = v.dataset.src;
+      if (!v.src) { v.poster = v.dataset.poster; v.src = v.dataset.src; }
       film.showModal(); v.play().catch(() => {});
     }));
     film.addEventListener('close', () => v.pause());
@@ -153,9 +153,11 @@
   /* ---------- hero video: only with motion allowed and no data saver ---------- */
   const hv = $('.hero__media video');
   if (hv && !reduce && !(navigator.connection && navigator.connection.saveData)) {
-    hv.src = hv.dataset.src;
     hv.addEventListener('playing', () => hv.classList.add('is-playing'), { once: true });
-    hv.play().catch(() => {});
+    addEventListener('load', () => { // after everything the page needs; phones get the small portrait cut
+      hv.src = innerWidth < 640 ? hv.dataset.srcPhone : hv.dataset.src;
+      hv.play().catch(() => {});
+    });
   }
 
   /* ---------- clay-to-classroom strip: drag with momentum, or arrow keys ---------- */
@@ -221,6 +223,9 @@
     c.style.setProperty('--mx', `${e.clientX - r.left}px`); c.style.setProperty('--my', `${e.clientY - r.top}px`);
   }));
 
+  // run fn(el) once, when el is about to scroll into view
+  const near = (el, fn) => new IntersectionObserver((es, io) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fn(el); } }, { rootMargin: '400px 0px' }).observe(el);
+
   document.fonts.ready.then(() => {
     /* ---------- hero entrance ---------- */
     const h1 = $('.hero h1');
@@ -250,18 +255,28 @@
         tiles.forEach(({ d }, i) => { movers[i].x(-nx * 40 * d); movers[i].y(-ny * 40 * d); });
       });
     }
+  });
+
+  // everything below the hero is a task of its own, so the browser can paint and take taps in between
+  document.fonts.ready.then(() => setTimeout(() => {
     /* the hero picture sinks a little as you leave */
     if ($('.hero__media')) G.to('.hero__media', { yPercent: 14, scale: 1.06, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
     /* ---------- section headings: words rise out of a mask ---------- */
     $$('[data-split]').forEach((el) => {
       if (el.closest('.hero')) return;
-      SplitText.create(el, { type: 'words', mask: 'words', wordsClass: 'sw', autoSplit: true, onSplit: (s) => G.from(s.words, { yPercent: 105, duration: 1, ease: 'power4.out', stagger: .05, scrollTrigger: { trigger: el, start: 'top 85%', once: true } }) });
+      near(el, () => SplitText.create(el, { type: 'words', mask: 'words', wordsClass: 'sw', autoSplit: true, onSplit: (s) => G.from(s.words, { yPercent: 105, duration: 1, ease: 'power4.out', stagger: .05, scrollTrigger: { trigger: el, start: 'top 85%', once: true } }) }));
     });
 
     /* ---------- everything marked data-rise, in batches ---------- */
-    G.set('main [data-rise]:not(.hero [data-rise]), footer [data-rise]', { y: 40, autoAlpha: 0 });
-    ST.batch('main [data-rise]:not(.hero [data-rise]), footer [data-rise]', { start: 'top 90%', once: true, onEnter: (els) => G.to(els, { y: 0, autoAlpha: 1, duration: .9, ease: 'power3.out', stagger: .08, overwrite: true }) });
+    // hidden by a class, not G.set: reading and writing each one in turn made the browser lay the page out 60 times.
+    // opacity only, so Tab still reaches a link further down and scrolls it in
+    const low = $$('main [data-rise], footer [data-rise]').filter((el) => !el.closest('.hero'));
+    low.forEach((el) => el.classList.add('is-low'));
+    ST.batch(low, { start: 'top 90%', once: true, onEnter: (els) => {
+      G.fromTo(els, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .9, ease: 'power3.out', stagger: .08, overwrite: true });
+      els.forEach((el) => el.classList.remove('is-low'));
+    } });
 
     /* marquee tiles spin a little faster while you scroll */
     const track = $('.marquee__track');
@@ -291,10 +306,10 @@
     /* ---------- statement: the picture opens up, the words light up ---------- */
     const stBg = $('.statement__bg');
     if (stBg) G.to(stBg, { clipPath: 'inset(0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: '.statement', start: 'top 85%', end: 'top top', scrub: true } });
-    $$('[data-words]').forEach((p) => {
+    $$('[data-words]').forEach((el) => near(el, (p) => {
       const s = SplitText.create(p, { type: 'words', wordsClass: 'w' });
       G.fromTo(s.words, { '--o': .14 }, { '--o': 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: p, start: 'top 80%', end: 'bottom 45%', scrub: true } });
-    });
+    }));
 
     /* ---------- schools: earlier cards sink as the next one stacks on top ---------- */
     mm.add('(min-width: 801px)', () => {
@@ -315,8 +330,9 @@
     /* ---------- footer wordmark: letters drop in, bounce on hover ---------- */
     const letters = $$('.word span');
     if (letters.length) G.from(letters, { yPercent: -120, rotation: () => G.utils.random(-30, 30), autoAlpha: 0, duration: 1.2, ease: 'bounce.out', stagger: .06, scrollTrigger: { trigger: '.word', start: 'top 90%', once: true } });
-    letters.forEach((l) => l.addEventListener('pointerenter', () => G.fromTo(l, { y: 0 }, { y: -40, duration: .25, ease: 'power2.out', yoyo: true, repeat: 1, overwrite: true })));
+    // overwrite 'auto', not true: true also kills a letter's drop-in and leaves it invisible
+    letters.forEach((l) => l.addEventListener('pointerenter', () => G.fromTo(l, { y: 0 }, { y: -40, duration: .25, ease: 'power2.out', yoyo: true, repeat: 1, overwrite: 'auto' })));
 
     ST.refresh();
-  });
+  }));
 })();

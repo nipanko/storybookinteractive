@@ -176,26 +176,24 @@
   const LIT = { 6: '#ff9446', 7: '#6c78ff', 8: '#ff4a97', 9: '#b9f259' };
   $$('[data-ptable]').forEach((box) => {
     console.assert(SYM.length === 118 && place(118).join() === '7,18' && place(71).join() === '9,17', 'periodic wall data');
-    const cells = SYM.map((s, i) => {
-      const z = i + 1, [r, c] = place(z), el = document.createElement('span');
-      el.className = 'pt' + (LIT[z] ? ' pt--lit' : '');
-      el.style.cssText = `grid-row: ${r}; grid-column: ${c};` + (LIT[z] ? `--c: ${LIT[z]}` : '');
-      el.innerHTML = `<i>${z}</i>${s}`;
-      el._r = r; el._c = c;
-      box.appendChild(el);
-      return el;
-    });
+    const at = SYM.map((_, i) => place(i + 1));
+    box.innerHTML = SYM.map((sym, i) => `<span class="pt${LIT[i + 1] ? ' pt--lit' : ''}" style="grid-area: ${at[i][0]} / ${at[i][1]};${LIT[i + 1] ? ` --c: ${LIT[i + 1]}` : ''}"><i>${i + 1}</i>${sym}</span>`).join('');
     if (!motion) return;
-    const o = cells[7]; // oxygen: the wave starts at Priestley's room
-    G.from(cells, { scale: 0, autoAlpha: 0, duration: .6, ease: 'back.out(2)', delay: (i, el) => Math.hypot(el._r - o._r, el._c - o._c) * .045,
-      scrollTrigger: { trigger: box, start: 'top 80%', once: true } });
-    if (!fine) return;
-    const sc = cells.map((el) => G.quickTo(el, 'scale', { duration: .35, ease: 'power3' }));
-    box.addEventListener('pointermove', (e) => cells.forEach((el, i) => {
-      const b = el.getBoundingClientRect(), d = Math.hypot(e.clientX - b.left - b.width / 2, e.clientY - b.top - b.height / 2);
-      sc[i](1 + Math.max(0, 1 - d / 140) * .55);
-    }));
-    box.addEventListener('pointerleave', () => sc.forEach((f) => f(1)));
+    const cells = [...box.children], o = at[7]; // oxygen: the wave starts at Priestley's room
+    // 118 tweens are heavy on a phone, so they are made when the wall is near, not while the page loads
+    new IntersectionObserver((es, io) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      G.from(cells, { scale: 0, autoAlpha: 0, duration: .6, ease: 'back.out(2)', delay: (i) => Math.hypot(at[i][0] - o[0], at[i][1] - o[1]) * .045,
+        scrollTrigger: { trigger: box, start: 'top 80%', once: true } });
+      if (!fine) return;
+      const sc = cells.map((el) => G.quickTo(el, 'scale', { duration: .35, ease: 'power3' }));
+      box.addEventListener('pointermove', (e) => cells.forEach((el, i) => {
+        const b = el.getBoundingClientRect(), d = Math.hypot(e.clientX - b.left - b.width / 2, e.clientY - b.top - b.height / 2);
+        sc[i](1 + Math.max(0, 1 - d / 140) * .55);
+      }));
+      box.addEventListener('pointerleave', () => sc.forEach((f) => f(1)));
+    }, { rootMargin: '400px 0px' }).observe(box);
   });
 
   /* ---------- the hero storybook: pages turn, one product a spread ---------- */
@@ -270,7 +268,7 @@
       t.style.background = tint(Math.min(1, t._d * 1.1));
       w.appendChild(t); tiles.push(t);
     }
-    w.insertAdjacentHTML('beforeend', '<div class="wipe__mark"><img src="/assets/logo-mark-light.svg" alt="">Storybook</div>');
+    w.insertAdjacentHTML('beforeend', `<div class="wipe__mark"><img src="${$('.nav__logo img').src}" alt="">Storybook</div>`);
     document.body.appendChild(w);
     return { w, tiles, mark: w.lastChild };
   };
