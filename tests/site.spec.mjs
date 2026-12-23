@@ -148,3 +148,18 @@ for (const path of ['/', '/elementz/']) {
     } finally { await browser.close(); }
   });
 }
+
+test('Work with us: menus reach it, the button writes to us, and the menu bar fits every desktop width', async () => {
+  for (const width of [390, 1024, 1180, 1440]) {
+    const { browser, page } = await open('/', { width });
+    try {
+      assert.equal(await page.locator('.nav__links a[href="/#work"], .nav__menu a[href="/#work"]').count(), 2);
+      assert.equal(await page.locator('#work .after a').getAttribute('href'), `mailto:${MAIL}?subject=Custom%20learning%20game`);
+      const fit = await page.evaluate(() => ({
+        bar: Math.max(...[...document.querySelectorAll('.nav__bar > *')].filter((e) => e.offsetParent && !e.matches('.nav__menu')).map((e) => e.getBoundingClientRect().right)) - innerWidth,
+        wrapped: [...document.querySelectorAll('.nav__links a, .nav__cta')].filter((e) => e.offsetParent && e.getBoundingClientRect().height > 50).length,
+      }));
+      assert.ok(fit.bar <= 0 && fit.wrapped === 0, `${width}px: ${JSON.stringify(fit)}`);
+    } finally { await browser.close(); }
+  }
+});

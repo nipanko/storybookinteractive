@@ -19,6 +19,10 @@
 
 - [School playtests](https://www.storybookinteractive.com/#schools): schools can playtest ELEMENTZ; the first school pilots are free. Write with the school's name, the class and how many lab computers it has.
 
+## Custom learning games
+
+- [Work with us](https://www.storybookinteractive.com/#work): the studio builds learning games for schools, edtech and training companies, museums and NGOs. Three ways to start: a prototype sprint (one idea, playable in about two weeks), a full build, or licensing and customising something already made. The price is agreed before work starts. Write with who will play, what they should learn and when it is needed.
+
 ## Pages
 
 - [Home](https://www.storybookinteractive.com/): the studio and its mission, the products, Storybook Lab, school playtests and the FAQ
